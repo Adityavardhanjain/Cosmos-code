@@ -144,6 +144,11 @@
       "flag": "🇦🇿"
     },
     {
+      "id": "bh",
+      "name": "Bahrain",
+      "flag": "🇧🇭"
+    },
+    {
       "id": "bd",
       "name": "Bangladesh",
       "flag": "🇧🇩"
@@ -209,6 +214,11 @@
       "flag": "🇭🇷"
     },
     {
+      "id": "cu",
+      "name": "Cuba",
+      "flag": "🇨🇺"
+    },
+    {
       "id": "cy",
       "name": "Cyprus",
       "flag": "🇨🇾"
@@ -219,29 +229,14 @@
       "flag": "🇨🇿"
     },
     {
-      "id": "ci",
-      "name": "Côte d'Ivoire",
-      "flag": "🇨🇮"
-    },
-    {
       "id": "dk",
       "name": "Denmark",
       "flag": "🇩🇰"
     },
     {
-      "id": "ec",
-      "name": "Ecuador",
-      "flag": "🇪🇨"
-    },
-    {
       "id": "eg",
       "name": "Egypt",
       "flag": "🇪🇬"
-    },
-    {
-      "id": "ee",
-      "name": "Estonia",
-      "flag": "🇪🇪"
     },
     {
       "id": "et",
@@ -299,6 +294,11 @@
       "flag": "🇭🇺"
     },
     {
+      "id": "is",
+      "name": "Iceland",
+      "flag": "🇮🇸"
+    },
+    {
       "id": "in",
       "name": "India",
       "flag": "🇮🇳"
@@ -349,11 +349,6 @@
       "flag": "🇰🇪"
     },
     {
-      "id": "kg",
-      "name": "Kyrgyzstan",
-      "flag": "🇰🇬"
-    },
-    {
       "id": "lv",
       "name": "Latvia",
       "flag": "🇱🇻"
@@ -384,19 +379,9 @@
       "flag": "🇲🇴"
     },
     {
-      "id": "mw",
-      "name": "Malawi",
-      "flag": "🇲🇼"
-    },
-    {
       "id": "my",
       "name": "Malaysia",
       "flag": "🇲🇾"
-    },
-    {
-      "id": "mt",
-      "name": "Malta",
-      "flag": "🇲🇹"
     },
     {
       "id": "mx",
@@ -412,6 +397,11 @@
       "id": "ma",
       "name": "Morocco",
       "flag": "🇲🇦"
+    },
+    {
+      "id": "mm",
+      "name": "Myanmar",
+      "flag": "🇲🇲"
     },
     {
       "id": "np",
@@ -519,6 +509,11 @@
       "flag": "🇸🇰"
     },
     {
+      "id": "si",
+      "name": "Slovenia",
+      "flag": "🇸🇮"
+    },
+    {
       "id": "za",
       "name": "South Africa",
       "flag": "🇿🇦"
@@ -554,9 +549,9 @@
       "flag": "🇨🇭"
     },
     {
-      "id": "sy",
-      "name": "Syria",
-      "flag": "🇸🇾"
+      "id": "tl",
+      "name": "TL",
+      "flag": ""
     },
     {
       "id": "tw",
@@ -567,6 +562,11 @@
       "id": "tj",
       "name": "Tajikistan",
       "flag": "🇹🇯"
+    },
+    {
+      "id": "tz",
+      "name": "Tanzania",
+      "flag": "🇹🇿"
     },
     {
       "id": "th",
@@ -617,11 +617,6 @@
       "id": "uz",
       "name": "Uzbekistan",
       "flag": "🇺🇿"
-    },
-    {
-      "id": "ve",
-      "name": "Venezuela",
-      "flag": "🇻🇪"
     },
     {
       "id": "vn",
