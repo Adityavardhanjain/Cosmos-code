@@ -1,4 +1,4 @@
-<h1 align="center">🪐 COSMOS</h1>
+<h1 align="center">COSMOS</h1>
 <p align="center"><b>Space Research Intelligence Platform</b><br/>
 Search, map and question more than 10,000 real space-science papers, with every answer traced back to its source.</p>
 
@@ -19,14 +19,14 @@ Space research is spread across thousands of papers, missions and institutions. 
 
 | | |
 |---|---|
-| 🔎 **Hybrid semantic search** | Dense embeddings plus TF-IDF, reranked with a transparent score you can inspect |
-| 🕸️ **Research Map** | An interactive knowledge graph of topics, missions, countries, methods and organisations (`/map`) |
-| 📄 **Paper pages** | A connected-knowledge map and three kinds of recommendations: very similar, related, adjacent |
-| 📈 **Trends** | Research evolution and statistically tested emerging-topic signals (`/trends`) |
-| 🧭 **Research Opportunities** | Topic pairs that are close in meaning but under-explored together (`/opportunities`) |
-| 💬 **Research Assistant** | Grounded Q&A that may only use retrieved sources, cites them as `[n]`, and says so when evidence is thin (`/assistant`) |
-| 🔁 **Weekly refresh** | A GitHub Actions job re-samples OpenAlex every Sunday and Vercel redeploys with the new corpus |
-| 📚 **Library & export** | Reading list, saved searches, and CSV / BibTeX export |
+| **Hybrid semantic search** | Dense embeddings plus TF-IDF, reranked with a transparent score you can inspect |
+| **Research Map** | An interactive knowledge graph of topics, missions, countries, methods and organisations (`/map`) |
+| **Paper pages** | A connected-knowledge map and three kinds of recommendations: very similar, related, adjacent |
+| **Trends** | Research evolution and statistically tested emerging-topic signals (`/trends`) |
+| **Research Opportunities** | Topic pairs that are close in meaning but under-explored together (`/opportunities`) |
+| **Research Assistant** | Grounded Q&A that may only use retrieved sources, cites them as `[n]`, and says so when evidence is thin (`/assistant`) |
+| **Weekly refresh** | A GitHub Actions job re-samples OpenAlex every Sunday and Vercel redeploys with the new corpus |
+| **Library & export** | Reading list, saved searches, and CSV / BibTeX export |
 
 Also: Explore page, Research Explorer table (`/papers`), and Topic, Country and Mission pages.
 
