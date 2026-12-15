@@ -24,6 +24,12 @@ def test_health_and_stats(client):
     assert s["year_range"][0] <= s["year_range"][1]
 
 
+def test_root_redirects_to_web_app(client):
+    from app.config import settings
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == settings.frontend_url
+
+
 @pytest.mark.parametrize("path", ["/domains", "/topics", "/graph/topics", "/trends/emerging", "/countries",
                                   "/missions", "/papers/facets", "/papers/recent"])
 def test_collection_endpoints(client, path):

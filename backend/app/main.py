@@ -7,6 +7,7 @@ from typing import Literal, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from .analytics import Analytics
 from .config import settings
@@ -110,6 +111,12 @@ class Filters:
             return None
         keep = {id(p) for p in s.analytics.filter(s.corpus.papers, **self.kw)}
         return {i for i, p in enumerate(s.corpus.papers) if id(p) in keep}
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    """The API has no page of its own: send people who open its URL to the web app."""
+    return RedirectResponse(settings.frontend_url, status_code=307)
 
 
 @app.get("/health")
