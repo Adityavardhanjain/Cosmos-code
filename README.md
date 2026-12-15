@@ -1,21 +1,34 @@
-# COSMOS: Space Research Intelligence Platform
+<h1 align="center">🪐 COSMOS</h1>
+<p align="center"><b>Space Research Intelligence Platform</b><br/>
+Search, map and question more than 10,000 real space-science papers, with every answer traced back to its source.</p>
 
-Stages 1–10 done, and stage 11 is ready to run: the import tooling exists, but the real corpus hasn't been supplied yet.
-- design system, app shell and Explore page
-- Research Explorer table (`/papers`)
-- Topic, Country and Mission pages
-- FastAPI backend with hybrid semantic search
-- Paper pages with a connected-knowledge map and three kinds of recommendations
-- Research Map: an interactive knowledge graph with progressive expansion (`/map`)
-- Trends: research evolution and emerging-topic signals (`/trends`)
-- Research Opportunities: corpus-derived signals for topic intersections (`/opportunities`)
-- Research Assistant: grounded Q&A with citations (`/assistant`, plus "Ask about this paper")
+<p align="center">
+  <a href="https://cosmos-code-five.vercel.app"><img src="https://img.shields.io/badge/Live_demo-cosmos--code--five.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"/></a>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Data-OpenAlex_(CC0)-F59E0B?style=flat-square" alt="OpenAlex"/>
+</p>
 
-## Learn to build it
+## Why COSMOS
 
-A step-by-step course that rebuilds COSMOS from zero lives in [`learning-guide/`](learning-guide/00_START_HERE.md): 22 lessons, from setting up your computer to semantic search, recommendations, the knowledge graph, trends, research opportunities and the grounded assistant, and finally deploying it (including a click-by-click Vercel lesson).
+Space research is spread across thousands of papers, missions and institutions. COSMOS turns a corpus of real papers from [OpenAlex](https://openalex.org) into something you can explore: find papers by meaning instead of keywords, see how topics, missions and countries connect, spot what is growing, and ask questions that get answers with citations.
 
-To learn the NLP ideas hands-on, open the companion notebook [`learning-guide/notebooks/NLP_BASICS.ipynb`](learning-guide/notebooks/NLP_BASICS.ipynb).
+## Features
+
+| | |
+|---|---|
+| 🔎 **Hybrid semantic search** | Dense embeddings plus TF-IDF, reranked with a transparent score you can inspect |
+| 🕸️ **Research Map** | An interactive knowledge graph of topics, missions, countries, methods and organisations (`/map`) |
+| 📄 **Paper pages** | A connected-knowledge map and three kinds of recommendations: very similar, related, adjacent |
+| 📈 **Trends** | Research evolution and statistically tested emerging-topic signals (`/trends`) |
+| 🧭 **Research Opportunities** | Topic pairs that are close in meaning but under-explored together (`/opportunities`) |
+| 💬 **Research Assistant** | Grounded Q&A that may only use retrieved sources, cites them as `[n]`, and says so when evidence is thin (`/assistant`) |
+| 🔁 **Weekly refresh** | A GitHub Actions job re-samples OpenAlex every Sunday and Vercel redeploys with the new corpus |
+| 📚 **Library & export** | Reading list, saved searches, and CSV / BibTeX export |
+
+Also: Explore page, Research Explorer table (`/papers`), and Topic, Country and Mission pages.
 
 ## Run
 
@@ -231,7 +244,7 @@ committed and the site keeps last week's corpus. Run it by hand from the repo's 
   emails it once these repository secrets exist: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `DIGEST_TO` (optional
   `SMTP_PORT`, `DIGEST_FROM`; repository variable `COSMOS_URL` for links to your site). Without them the step only logs.
 
-## Connecting the real corpus (stage 11)
+## Bringing your own corpus
 
 **1. Import your processed export.** CSV, JSONL, JSON and Parquet are supported; Parquet also needs `pip install pyarrow`. Run from `backend/`, and do a dry run first: it prints the validation report and writes nothing.
 
@@ -286,5 +299,12 @@ backend/tests/      API + search tests
 data/mock/          exported demo corpus
 ```
 
-## Next step
-Run the importer on the real export (see above).
+## Learning guide
+
+A step-by-step course that rebuilds COSMOS from zero lives in [`learning-guide/`](learning-guide/00_START_HERE.md): 22 lessons, from setting up your computer to semantic search, recommendations, the knowledge graph, trends, research opportunities and the grounded assistant, and finally deploying it (including a click-by-click Vercel lesson).
+
+To learn the NLP ideas hands-on, open the companion notebook [`learning-guide/notebooks/NLP_BASICS.ipynb`](learning-guide/notebooks/NLP_BASICS.ipynb).
+
+---
+
+Made by [Palak Jain](https://github.com/palakjain04) · [LinkedIn](https://www.linkedin.com/in/palak-jain-06a75a218)
