@@ -1,1 +1,8 @@
--r backend/requirements.txt
+# Runtime dependencies for the Vercel function (api/index.py). Vercel can't follow `-r` includes,
+# so keep these in step with backend/requirements.txt (minus test-only tools).
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.9.2
+numpy==1.26.4
+scikit-learn==1.5.2
+httpx==0.27.2
