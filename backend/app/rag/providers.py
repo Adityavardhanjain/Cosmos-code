@@ -3,7 +3,7 @@
 - ExtractiveProvider (default): no LLM, no cost. Quotes the sentences from the retrieved
   passages that best match the question, each with its [n] citation. It cannot state anything
   the sources don't say.
-- AnthropicProvider: Claude via the official SDK (pip install -r requirements-llm.txt,
+- AnthropicProvider: Claude via the official SDK (pip install anthropic,
   LLM_PROVIDER=anthropic). The model is set with LLM_MODEL.
 
 Adding another provider means implementing `generate(question, passages) -> str`.

@@ -15,7 +15,7 @@ class Settings:
     # "auto" uses sentence-transformers when installed, else LSA. Or force "lsa" / "sentence-transformers".
     embedder: str = os.getenv("EMBEDDER", "auto")
     st_model: str = os.getenv("ST_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
-    # Answer generator: "extractive" (no LLM, default) or "anthropic" (needs requirements-llm.txt + credentials).
+    # Answer generator: "extractive" (no LLM, default) or "anthropic" (needs `pip install anthropic` + credentials).
     llm_provider: str = os.getenv("LLM_PROVIDER", "extractive")
     llm_model: str = os.getenv("LLM_MODEL", "claude-opus-5-5")
     # Where GET / on the API sends visitors (the web app), so the API's bare URL doesn't show a 404.
