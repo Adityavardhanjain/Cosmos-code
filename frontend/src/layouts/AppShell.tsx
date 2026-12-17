@@ -15,6 +15,7 @@ const NAV = [
   { to: "/papers", label: "Papers" },
   { to: "/opportunities", label: "Opportunities" },
   { to: "/assistant", label: "Assistant" },
+  { to: "/quiz", label: "Cosmic Lab" },
   { to: "/library", label: "Library" },
 ];
 

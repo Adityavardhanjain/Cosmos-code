@@ -4,6 +4,8 @@ import { OrbitalDecoration } from "../components/cosmic/OrbitalDecoration";
 import { EmergingTopicCard } from "../components/research/cards";
 import { RankedList } from "../components/research/RankedList";
 import { EntityPapers } from "../components/tables/EntityPapers";
+import { SpacecraftImage } from "../components/ui/SpacecraftPhoto";
+import { photoFor } from "../lib/spacecraftPhotos";
 import { AsyncView, EmptyState, GlassCard, SectionHeader } from "../components/ui/primitives";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services";
@@ -19,6 +21,7 @@ const papersHref = (params: Record<string, string>) => `/papers?${new URLSearchP
 
 function Hero({ p }: { p: EntityProfile }) {
   const m = META[p.kind];
+  const photo = p.kind === "mission" ? photoFor(p.name) : undefined;
   const stats: [string, string][] = [
     [p.paper_count.toLocaleString(), "papers"],
     [`${(p.share * 100).toFixed(1)}%`, "of corpus"],
@@ -45,6 +48,7 @@ function Hero({ p }: { p: EntityProfile }) {
             <div key={l}><dt className="sr-only">{l}</dt><dd><span className="font-display text-2xl font-semibold tabular-nums text-navy-900">{v}</span> <span className="text-navy-500">{l}</span></dd></div>
           ))}
         </dl>
+        {photo && <SpacecraftImage photo={photo} className="mt-8 max-w-3xl [&_img]:max-h-80" />}
       </div>
     </section>
   );

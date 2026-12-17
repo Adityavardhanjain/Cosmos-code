@@ -7,6 +7,7 @@ import { EmergingTopicCard, PaperCard } from "../components/research/cards";
 import { TopicConstellation } from "../components/research/TopicConstellation";
 import { SearchBar } from "../components/ui/SearchBar";
 import { AsyncView, GlassCard, SectionHeader, StatCard } from "../components/ui/primitives";
+import { photoFor, photoUrl } from "../lib/spacecraftPhotos";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services";
 
@@ -167,6 +168,31 @@ function NewThisWeek() {
   );
 }
 
+function SpacecraftGallery() {
+  const s = useAsync(() => api.getMissions(), []);
+  if (s.status !== "ready") return null;
+  const items = s.data.flatMap((m) => { const p = photoFor(m.name); return p ? [{ m, p }] : []; }).slice(0, 10);
+  if (items.length === 0) return null;
+  return (
+    <section className="container-cosmos mt-20">
+      <SectionHeader eyebrow="Spacecraft" title="The spacecraft behind this research"
+        description="Missions with the most papers in this corpus. Photos: NASA Image and Video Library (public domain)."
+        action={<Link to="/quiz" className="text-sm font-medium text-violet-600 hover:underline">Play the Cosmic Lab puzzles →</Link>} />
+      <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3">
+        {items.map(({ m, p }) => (
+          <Link key={m.id} to={`/missions/${m.id}`} className="group w-56 shrink-0 snap-start overflow-hidden rounded-2xl bg-white/70 shadow-glass transition hover:-translate-y-1">
+            <img src={photoUrl(p)} alt={p.caption} loading="lazy" referrerPolicy="no-referrer" className="h-36 w-full object-cover transition group-hover:scale-105" />
+            <div className="p-3">
+              <p className="font-semibold text-navy-900">{m.name}</p>
+              <p className="text-xs text-navy-500">{m.paper_count.toLocaleString()} papers · photo {p.credit}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Recent() {
   const s = useAsync(() => api.getRecentPapers(4), []);
   return (
@@ -187,6 +213,7 @@ export function ExplorePage() {
       <Signals />
       <Constellation />
       <Domains />
+      <SpacecraftGallery />
       <Global />
       <Recent />
       <section className="container-cosmos mt-20">
