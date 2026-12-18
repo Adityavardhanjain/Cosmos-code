@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { RingedPlanet } from "../components/cosmic/CosmicBackground";
 import { DomainArt } from "../components/cosmic/Illustrations";
 import { OrbitalDecoration } from "../components/cosmic/OrbitalDecoration";
 import { CountryTable } from "../components/research/CountryTable";
@@ -27,38 +26,47 @@ const ASK = [
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
+const HERO_IMG = "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg";
+
 function Hero() {
   return (
-    <section className="relative overflow-hidden pb-16 pt-16 sm:pt-24">
-      <div aria-hidden className="absolute -right-24 top-6 hidden h-[28rem] w-[28rem] md:block">
-        <OrbitalDecoration className="absolute inset-0 opacity-80" />
-        <RingedPlanet className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 animate-float" />
-      </div>
-      <div className="container-cosmos relative">
-        <p className="eyebrow animate-rise">Space Research Intelligence</p>
-        <h1 className="mt-3 max-w-3xl animate-rise text-4xl font-bold leading-[1.05] text-navy-900 sm:text-6xl">
-          Explore humanity's knowledge <span className="bg-gradient-to-r from-violet-500 to-blush-300 bg-clip-text text-transparent">beyond Earth.</span>
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-navy-500">
-          Research papers transformed into an interactive map of space science, spacecraft technology and discovery.
-        </p>
-        <div className="mt-8 max-w-2xl"><SearchBar /></div>
-        <div className="mt-4 flex max-w-3xl flex-wrap gap-2" aria-label="Example questions">
-          {EXAMPLES.map((q) => (
-            <Link key={q} to={`/search?q=${encodeURIComponent(q)}`}
-              className="rounded-full border border-lavender-200 bg-white/60 px-3 py-1.5 text-sm text-navy-700 transition hover:border-lavender-300 hover:bg-white">
-              {q}
-            </Link>
-          ))}
-        </div>
-        <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-2" aria-label="Ask the research assistant">
-          <span className="text-sm font-medium text-navy-500">Ask the assistant:</span>
-          {ASK.map((q) => (
-            <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`}
-              className="rounded-full bg-lavender-100 px-3 py-1.5 text-sm text-violet-600 transition hover:bg-lavender-200">
-              {q}
-            </Link>
-          ))}
+    <section className="container-cosmos pt-6 sm:pt-10">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b0820] shadow-glass">
+        <img src={HERO_IMG} alt="The Cosmic Cliffs of the Carina Nebula, photographed by the James Webb Space Telescope"
+          fetchPriority="high" referrerPolicy="no-referrer"
+          className="absolute inset-0 -z-10 h-full w-full scale-105 object-cover object-[50%_35%]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0820]/90 via-[#0b0820]/55 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#0b0820]/80 to-transparent" />
+        <div className="px-6 pb-12 pt-16 sm:px-12 sm:pb-16 sm:pt-24 lg:pt-32">
+          <p className="animate-rise text-xs font-semibold uppercase tracking-[0.25em] text-[#d9cffc]">Space Research Intelligence</p>
+          <h1 className="mt-3 max-w-3xl animate-rise text-4xl font-bold leading-[1.05] text-[#ffffff] sm:text-6xl">
+            Explore humanity's knowledge <span className="bg-gradient-to-r from-[#d9cffc] to-[#ffd1dc] bg-clip-text text-transparent">beyond Earth.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-[#ffffff]/80">
+            Research papers transformed into an interactive map of space science, spacecraft technology and discovery.
+          </p>
+          <div className="mt-8 max-w-2xl"><SearchBar /></div>
+          <div className="mt-4 flex max-w-3xl flex-wrap gap-2" aria-label="Example questions">
+            {EXAMPLES.map((q) => (
+              <Link key={q} to={`/search?q=${encodeURIComponent(q)}`}
+                className="rounded-full border border-[#ffffff]/25 bg-[#ffffff]/10 px-3 py-1.5 text-sm text-[#ffffff] backdrop-blur transition hover:bg-[#ffffff]/20">
+                {q}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-2" aria-label="Ask the research assistant">
+            <span className="text-sm font-medium text-[#ffffff]/70">Ask the assistant:</span>
+            {ASK.map((q) => (
+              <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`}
+                className="rounded-full bg-[#e4dcff] px-3 py-1.5 text-sm text-[#1b1740] transition hover:bg-[#ffffff]">
+                {q}
+              </Link>
+            ))}
+          </div>
+          <a href="https://images.nasa.gov/details/carina_nebula" target="_blank" rel="noreferrer"
+            className="mt-10 inline-block text-xs text-[#ffffff]/60 hover:text-[#ffffff]">
+            Cosmic Cliffs, Carina Nebula · NASA, ESA, CSA, STScI (James Webb Space Telescope)
+          </a>
         </div>
       </div>
     </section>
@@ -193,6 +201,23 @@ function SpacecraftGallery() {
   );
 }
 
+function IndiaBanner() {
+  return (
+    <section className="container-cosmos mb-12">
+      <Link to="/india" className="group flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#ffe2c6]/80 via-white/70 to-[#d6f5dd]/80 p-6 shadow-glass transition hover:-translate-y-0.5">
+        <div className="flex items-center gap-4">
+          <span aria-hidden className="text-4xl">🇮🇳</span>
+          <div>
+            <p className="eyebrow">New · India in space research</p>
+            <p className="text-lg font-semibold text-navy-900">Indian institutes, ISRO missions and every paper with an Indian affiliation</p>
+          </div>
+        </div>
+        <span className="rounded-full bg-violet-500 px-5 py-2.5 font-medium text-white group-hover:bg-violet-600">Explore India →</span>
+      </Link>
+    </section>
+  );
+}
+
 function Recent() {
   const s = useAsync(() => api.getRecentPapers(4), []);
   return (
@@ -208,6 +233,8 @@ export function ExplorePage() {
   return (
     <>
       <Hero />
+      <div className="mt-12" />
+      <IndiaBanner />
       <Stats />
       <NewThisWeek />
       <Signals />
