@@ -14,7 +14,6 @@ import type { EntityProfile, Ranked } from "../types";
  */
 
 const COUNTRY = "India";
-const HERO_IMG = "https://images-assets.nasa.gov/image/PIA25867/PIA25867~large.jpg";
 
 /** Indian missions; `q` is what we search the corpus for. Descriptions are short, well-established facts. */
 const MISSIONS = [
@@ -123,27 +122,21 @@ export function IndiaPage() {
   return (
     <>
       <section className="container-cosmos pt-6 sm:pt-10">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b0820] shadow-glass">
-          <img src={HERO_IMG} alt="ISRO and NASA JPL engineers with the NISAR satellite at ISRO's U R Rao Satellite Centre in Bengaluru"
-            referrerPolicy="no-referrer" className="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0820]/90 via-[#0b0820]/60 to-[#0b0820]/10" />
-          <div className="px-6 pb-20 pt-14 sm:px-12 sm:pb-24 sm:pt-20">
-            <nav aria-label="Breadcrumb" className="text-sm text-[#ffffff]/70">
-              <Link to="/countries" className="hover:text-[#ffffff]">Countries</Link> <span aria-hidden>/</span> India
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ffe2c6] via-[#f3eeff] to-[#d6f5dd] shadow-glass">
+<div className="px-6 pb-20 pt-14 sm:px-12 sm:pb-24 sm:pt-20">
+            <nav aria-label="Breadcrumb" className="text-sm text-[#4a4470]">
+              <Link to="/countries" className="hover:text-[#6d4bd8]">Countries</Link> <span aria-hidden>/</span> India
             </nav>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-[#ffffff] sm:text-6xl">
+            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-[#1b1740] sm:text-6xl">
               <span aria-hidden className="mr-3">🇮🇳</span>India in space research
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-[#ffffff]/80">
+            <p className="mt-4 max-w-2xl text-lg text-[#2d2850]">
               Papers by authors at Indian institutes, from ISRO centres to universities, and the missions they study. Country comes from author affiliations, never guessed from the text.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to={papersHref({ country: COUNTRY })} className="rounded-full bg-[#ffffff] px-5 py-2.5 font-medium text-[#1b1740] hover:bg-[#ede8ff]">Browse all Indian papers</Link>
-              <Link to={`/assistant?q=${encodeURIComponent("What is India researching in space science?")}`} className="rounded-full bg-[#ffffff]/15 px-5 py-2.5 font-medium text-[#ffffff] backdrop-blur hover:bg-[#ffffff]/25">Ask the assistant</Link>
+              <Link to={papersHref({ country: COUNTRY })} className="rounded-full bg-[#7c5ce0] px-5 py-2.5 font-medium text-[#ffffff] hover:bg-[#6d4bd8]">Browse all Indian papers</Link>
+              <Link to={`/assistant?q=${encodeURIComponent("What is India researching in space science?")}`} className="rounded-full bg-[#ffffff]/70 px-5 py-2.5 font-medium text-[#1b1740] hover:bg-[#ffffff]">Ask the assistant</Link>
             </div>
-            <a href="https://images.nasa.gov/details/PIA25867" target="_blank" rel="noreferrer" className="mt-8 inline-block text-xs text-[#ffffff]/60 hover:text-[#ffffff]">
-              NISAR satellite at ISRO's U R Rao Satellite Centre, Bengaluru · NASA/JPL-Caltech/ISRO
-            </a>
           </div>
         </div>
       </section>
