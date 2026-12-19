@@ -63,7 +63,10 @@ function SkyToggle() {
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-[0.2em] text-navy-900">
-      <img src="/logo.png" alt="" aria-hidden width={28} height={28} className="h-7 w-7" />
+      <span aria-hidden className="relative inline-block h-6 w-6">
+        <span className="absolute inset-1 rounded-full bg-gradient-to-br from-lavender-300 to-blush-200" />
+        <span className="absolute inset-0 rotate-[-20deg] rounded-[50%] border border-violet-500/60 [transform:rotate(-20deg)_scaleY(0.4)]" />
+      </span>
       COSMOS
     </Link>
   );
