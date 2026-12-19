@@ -3,7 +3,7 @@
 Search, map and question space-science research, with every answer traced back to its source.</p>
 
 <p align="center">
-  <a href="https://cosmos-code-frontend.vercel.app"><img src="https://img.shields.io/badge/Live_demo-cosmos--code--frontend.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"/></a>
+  <a href="https://pjcosmos.vercel.app"><img src="https://img.shields.io/badge/Live_demo-pjcosmos.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"/></a>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
   <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
@@ -28,7 +28,7 @@ Space research is spread across thousands of papers, missions and institutions. 
 
 ## Usage
 
-Open the [live demo](https://cosmos-code-frontend.vercel.app) and type a question such as *"How is AI being used in space missions?"*. Results show why each paper matched.
+Open the [live demo](https://pjcosmos.vercel.app) and type a question such as *"How is AI being used in space missions?"*. Results show why each paper matched.
 - Click a paper for its summary, connected topics and recommendations; save it to your **Library** or export results as CSV / BibTeX.
 - Explore connections on the **Research Map**, rising topics on **Trends**, and under-explored topic pairs on **Opportunities**.
 - Ask the **Research Assistant** in plain English, including time questions like "what's new last month?"; every answer cites its sources.
