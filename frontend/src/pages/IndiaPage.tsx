@@ -4,6 +4,7 @@ import { EmergingTopicCard } from "../components/research/cards";
 import { RankedList } from "../components/research/RankedList";
 import { EntityPapers } from "../components/tables/EntityPapers";
 import { AsyncView, EmptyState, GlassCard, SectionHeader } from "../components/ui/primitives";
+import { IndiaFlag } from "../components/ui/IndiaFlag";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services";
 import type { EntityProfile, Ranked } from "../types";
@@ -128,7 +129,7 @@ export function IndiaPage() {
               <Link to="/countries" className="hover:text-[#6d4bd8]">Countries</Link> <span aria-hidden>/</span> India
             </nav>
             <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-[#1b1740] sm:text-6xl">
-              <span aria-hidden className="mr-3">🇮🇳</span>India in space research
+              <IndiaFlag className="mr-4 h-9 w-[3.25rem] align-[-0.1em]" />India in space research
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-[#2d2850]">
               Papers by authors at Indian institutes, from ISRO centres to universities, and the missions they study. Country comes from author affiliations, never guessed from the text.

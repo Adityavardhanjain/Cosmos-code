@@ -20,15 +20,42 @@ const NAV = [
   { to: "/library", label: "Library" },
 ];
 
+/** A little sky: the sun sets and the moon rises as you switch. Colours are fixed so both themes read the same. */
 function SkyToggle() {
   const { mode, night, cycle } = useSkyTheme();
   const label = mode === "auto" ? `Automatic (${night ? "night" : "day"} now)` : night ? "Night sky" : "Day sky";
+  const stars: [number, number, number][] = [[14, 8, 1.2], [24, 18, 0.8], [34, 7, 1], [20, 26, 0.7], [40, 22, 0.9], [9, 20, 0.7]];
   return (
-    <button type="button" onClick={cycle} title={`${label}. Click to change.`}
-      aria-label={`Theme: ${label}. Click to change.`}
-      className="flex items-center gap-1.5 rounded-full bg-white/60 px-2.5 py-1.5 text-sm text-navy-700 transition hover:bg-white">
-      <span aria-hidden className="text-base leading-none">{night ? "🌙" : "☀️"}</span>
-      <span className="hidden text-xs sm:inline">{mode === "auto" ? "Auto" : night ? "Night" : "Day"}</span>
+    <button type="button" role="switch" aria-checked={night} onClick={cycle} title={`${label}. Click to switch.`}
+      aria-label={`Night sky: ${label}. Click to switch.`}
+      className="group relative flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b9a6ff]">
+      <span aria-hidden className="block h-[1.4rem] w-[2.625rem]">
+      <span className={`relative block h-8 w-[3.75rem] origin-top-left scale-[0.7] overflow-hidden rounded-full shadow-[inset_0_1px_4px_rgba(0,0,0,0.25)] transition-colors duration-700 ${night ? "bg-gradient-to-b from-[#120d33] to-[#2b2167]" : "bg-gradient-to-b from-[#9fd3ff] to-[#ffd9c2]"}`}>
+        {/* clouds by day */}
+        <span className={`absolute transition-all duration-700 ${night ? "translate-y-6 opacity-0" : "opacity-100"}`}>
+          <span className="absolute left-[1.9rem] top-[1.15rem] h-2.5 w-5 rounded-full bg-[#ffffff]/90" />
+          <span className="absolute left-[2.35rem] top-[0.85rem] h-3 w-3 rounded-full bg-[#ffffff]/90" />
+          <span className="absolute left-[2.9rem] top-[0.5rem] h-1.5 w-3 rounded-full bg-[#ffffff]/70" />
+        </span>
+        {/* stars by night */}
+        {stars.map(([x, y, r], i) => (
+          <span key={i} className={`absolute rounded-full bg-[#ffffff] transition-all duration-700 ${night ? "opacity-100" : "-translate-y-4 opacity-0"}`}
+            style={{ left: x, top: y, width: r * 2, height: r * 2, transitionDelay: night ? `${150 + i * 60}ms` : "0ms" }} />
+        ))}
+        {/* the sun slides right and becomes the moon */}
+        <span className={`absolute top-1 h-6 w-6 rounded-full transition-all duration-700 ease-[cubic-bezier(.6,-0.3,.3,1.3)] ${night
+          ? "left-[1.95rem] bg-[#f4f1ff] shadow-[0_0_10px_2px_rgba(220,210,255,0.55)]"
+          : "left-1 bg-gradient-to-br from-[#ffe27a] to-[#ffb347] shadow-[0_0_10px_3px_rgba(255,200,90,0.6)]"}`}>
+          <span className={`absolute left-1 top-1.5 h-1.5 w-1.5 rounded-full bg-[#cfc7ee] transition-opacity duration-500 ${night ? "opacity-100" : "opacity-0"}`} />
+          <span className={`absolute bottom-1.5 right-1.5 h-1 w-1 rounded-full bg-[#cfc7ee] transition-opacity duration-500 ${night ? "opacity-100" : "opacity-0"}`} />
+          <span className={`absolute right-1 top-1 h-[0.3rem] w-[0.3rem] rounded-full bg-[#cfc7ee] transition-opacity duration-500 ${night ? "opacity-100" : "opacity-0"}`} />
+        </span>
+      </span>
+      </span>
+      {mode === "auto" && (
+        <span aria-hidden title="Follows the clock: night from 7 pm to 6 am"
+          className="absolute -bottom-1.5 -right-2 rounded-full bg-[#7c5ce0] px-[3px] text-[0.45rem] font-bold uppercase leading-[0.7rem] tracking-wide text-[#ffffff] shadow">auto</span>
+      )}
     </button>
   );
 }

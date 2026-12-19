@@ -8,6 +8,7 @@ import { TopicConstellation } from "../components/research/TopicConstellation";
 import { SearchBar } from "../components/ui/SearchBar";
 import { AsyncView, GlassCard, SectionHeader, StatCard } from "../components/ui/primitives";
 import { photoFor, photoUrl } from "../lib/spacecraftPhotos";
+import { IndiaFlag } from "../components/ui/IndiaFlag";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services";
 
@@ -198,7 +199,7 @@ function IndiaBanner() {
     <section className="container-cosmos mb-12">
       <Link to="/india" className="group flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#ffe2c6]/80 via-white/70 to-[#d6f5dd]/80 p-6 shadow-glass transition hover:-translate-y-0.5">
         <div className="flex items-center gap-4">
-          <span aria-hidden className="text-4xl">🇮🇳</span>
+          <IndiaFlag className="h-9 w-[3.25rem] shrink-0" />
           <div>
             <p className="eyebrow">New · India in space research</p>
             <p className="text-lg font-semibold text-navy-900">Indian institutes, ISRO missions and every paper with an Indian affiliation</p>
