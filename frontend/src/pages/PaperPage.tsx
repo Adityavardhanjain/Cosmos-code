@@ -59,7 +59,7 @@ function Header({ p }: { p: Paper }) {
           : <span className="rounded-full bg-white/60 px-4 py-1.5 text-navy-500">No DOI available</span>}
         {p.open_access_url && <a href={p.open_access_url} target="_blank" rel="noreferrer" className="rounded-full bg-mint-100 px-4 py-1.5 font-medium text-navy-900 hover:bg-mint-200">Read free (open access)</a>}
         {p.doi && <a href={`https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`} target="_blank" rel="noreferrer" className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Find on Google Scholar</a>}
-        {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">{p.source_url.includes("openalex.org") ? "OpenAlex record" : "Source"}</a>}
+        {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Source</a>}
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         <SavePaperButton paper={p} />

@@ -81,7 +81,7 @@ function Stats() {
             <StatCard value={st.missions} label="Missions" />
             {st.updated_at && (
               <p className="col-span-full text-sm text-navy-500">
-                Papers updated <span className="font-medium text-navy-700">{fmtDate(st.updated_at)}</span> from OpenAlex
+                Papers updated <span className="font-medium text-navy-700">{fmtDate(st.updated_at)}</span>
                 {st.new_papers ? <> · <span className="tabular-nums">{st.new_papers.toLocaleString()}</span> papers added in that update</> : null}
                 {" "}· refreshed every Sunday
               </p>
@@ -162,7 +162,7 @@ function NewThisWeek() {
   return (
     <section className="container-cosmos mt-20">
       <SectionHeader eyebrow="New in COSMOS" title="Added in the latest weekly update"
-        description="Papers published in the last 30 days that the latest update brought in. OpenAlex adds papers with some delay, so the newest weeks fill in over time."
+        description="Papers published in the last 30 days that the latest update brought in. New papers are indexed with some delay, so the newest weeks fill in over time."
         action={<Link to={`/assistant?q=${encodeURIComponent("What's new in the last month?")}`} className="text-sm font-medium text-violet-600 hover:underline">Ask what's new →</Link>} />
       <AsyncView state={s}>{([ps]) => <div className="grid gap-4 lg:grid-cols-2">{ps.map((p) => <PaperCard key={p.paper_id} paper={p} />)}</div>}</AsyncView>
     </section>
