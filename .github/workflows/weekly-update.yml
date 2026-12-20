@@ -41,8 +41,8 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
-      - name: Collect a fresh sample from OpenAlex
-        run: python -m app.collect --fresh --out ../data/raw/openalex_export.jsonl
+      - name: Collect new papers (old ones are always kept)
+        run: python -m app.collect --fresh --keep-existing --out ../data/raw/openalex_export.jsonl
 
       - name: Check the sample is big enough
         run: |

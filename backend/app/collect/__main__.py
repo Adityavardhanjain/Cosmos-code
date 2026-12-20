@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="fetch one page per subfield and print stats only")
     ap.add_argument("--fresh", action="store_true",
                     help="ignore earlier downloads and re-sample today's OpenAlex (used by the weekly update)")
+    ap.add_argument("--keep-existing", action="store_true",
+                    help="never drop papers already in --out; only add new ones (used by the weekly update)")
     a = ap.parse_args(argv)
     if a.fresh:
         a.cache = a.cache / date.today().isoformat()
@@ -104,6 +106,12 @@ def main(argv: list[str] | None = None) -> int:
         print("\nDry run: nothing written.", file=sys.stderr)
         return 0
 
+    if a.keep_existing and a.out.exists():
+        old = [json.loads(line) for line in a.out.read_text(encoding="utf-8").splitlines() if line.strip()]
+        old_ids = {r["paper_id"] for r in old}
+        added = [r for r in rows if r["paper_id"] not in old_ids]
+        print(f"Keeping all {len(old):,} existing papers; adding {len(added):,} new ones.", file=sys.stderr)
+        rows = old + added
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", encoding="utf-8") as f:
         for r in rows:
