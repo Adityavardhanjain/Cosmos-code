@@ -327,6 +327,13 @@ export function QuizPage() {
           </div>
         )}
       </GlassCard>
+      <GlassCard as="section" className="mt-6 flex flex-wrap items-center justify-between gap-5 p-6 sm:p-8">
+        <div className="min-w-0 flex-1 basis-72">
+          <h2 className="text-2xl font-bold text-navy-900">Mystery jigsaw</h2>
+          <p className="mt-1 text-navy-500">Build a space picture without seeing it first, then guess what it is and where it came from.</p>
+        </div>
+        <Link to="/quiz/jigsaw" className="rounded-md bg-violet-500 px-6 py-2.5 font-medium text-white hover:bg-violet-600">Choose a puzzle</Link>
+      </GlassCard>
       <p className="mt-4 text-xs text-navy-500">Spacecraft photos: NASA Image and Video Library. Paper counts are for this corpus only.</p>
     </div>
   );

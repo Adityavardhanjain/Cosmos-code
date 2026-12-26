@@ -14,6 +14,7 @@ import { OpportunitiesPage } from "./pages/OpportunitiesPage";
 import { IndiaPage } from "./pages/IndiaPage";
 import { TimelinePage } from "./pages/TimelinePage";
 import { WorldMapPage } from "./pages/WorldMapPage";
+import { JigsawPlayPage, JigsawSetupPage } from "./pages/JigsawPage";
 import { QuizPage } from "./pages/QuizPage";
 import { PaperPage } from "./pages/PaperPage";
 import { PapersPage } from "./pages/PapersPage";
@@ -57,6 +58,8 @@ const router = createBrowserRouter([
       { path: "/assistant", element: <AssistantPage /> },
       { path: "/library", element: <LibraryPage /> },
       { path: "/quiz", element: <QuizPage /> },
+      { path: "/quiz/jigsaw", element: <JigsawSetupPage /> },
+      { path: "/quiz/jigsaw/play", element: <JigsawPlayPage /> },
       { path: "/india", element: <IndiaPage /> },
       { path: "/world", element: <WorldMapPage /> },
       { path: "/timeline", element: <TimelinePage /> },
