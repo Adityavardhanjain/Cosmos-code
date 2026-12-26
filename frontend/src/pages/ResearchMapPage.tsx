@@ -57,8 +57,8 @@ function SidePanel({ hood, expandedCount, onSelect }: { hood: GraphNeighborhood 
       <ResearchTrend data={hood.yearly} height={40} />
       {(page || papers) && (
         <div className="flex flex-wrap gap-2 text-sm">
-          {page && <Link to={page} className="rounded-full bg-violet-500 px-3 py-1.5 font-medium text-white hover:bg-violet-600">Open page</Link>}
-          {papers && <Link to={papers} className="rounded-full bg-white/80 px-3 py-1.5 font-medium text-violet-600 hover:bg-white">View papers</Link>}
+          {page && <Link to={page} className="rounded-md bg-violet-500 px-3 py-1.5 font-medium text-white hover:bg-violet-600">Open page</Link>}
+          {papers && <Link to={papers} className="rounded-md bg-white/80 px-3 py-1.5 font-medium text-violet-600 hover:bg-white">View papers</Link>}
         </div>
       )}
       <div>
@@ -138,7 +138,7 @@ export function ResearchMapPage() {
           <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">The knowledge graph</h1>
           <p className="mt-2 max-w-2xl text-navy-500">Start from the centre and click any node to expand its strongest connections. Dashed rings mark nodes you haven't expanded yet.</p>
         </div>
-        <button type="button" onClick={() => void reset()} className="rounded-full bg-white/70 px-4 py-2 text-sm font-medium text-navy-700 hover:bg-white">Reset map</button>
+        <button type="button" onClick={() => void reset()} className="rounded-md bg-white/70 px-4 py-2 text-sm font-medium text-navy-700 hover:bg-white">Reset map</button>
       </header>
 
       <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-navy-500" aria-label="Legend">

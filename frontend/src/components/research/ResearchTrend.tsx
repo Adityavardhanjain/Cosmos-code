@@ -12,12 +12,12 @@ export function ResearchTrend({ data, height = 44, className = "" }: { data: Yea
       aria-label={first && last ? `${first.count} papers in ${first.year}, ${last.count} in ${last.year}` : "No data"}>
       <defs>
         <linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#bfaeea" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#bfaeea" stopOpacity="0" />
+          <stop offset="0%" stopColor="#8fb0d0" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#8fb0d0" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={`${line} L${w},${height} L0,${height} Z`} fill="url(#trendFill)" />
-      <path d={line} fill="none" stroke="#7a68b8" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={line} fill="none" stroke="#3f78b0" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

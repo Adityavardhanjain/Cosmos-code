@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { GraphEdge, GraphKind, GraphNode } from "../../types";
 
 export const KIND_STYLE: Record<GraphKind, { fill: string; ring: string; label: string }> = {
-  root: { fill: "#7a68b8", ring: "#5f4f9c", label: "Corpus" },
-  domain: { fill: "#bfaeea", ring: "#a08dd9", label: "Domain" },
-  topic: { fill: "#d9cef5", ring: "#a08dd9", label: "Topic" },
-  country: { fill: "#c7d6ea", ring: "#7895bf", label: "Country" },
-  mission: { fill: "#f5cfdb", ring: "#eaa9be", label: "Mission" },
-  technology: { fill: "#c4eadb", ring: "#94d5bc", label: "Technology" },
-  method: { fill: "#e3f5ee", ring: "#94d5bc", label: "Method" },
-  organization: { fill: "#e4ecf6", ring: "#9fb7d6", label: "Organization" },
+  root: { fill: "#3f78b0", ring: "#2c5f94", label: "Corpus" },
+  domain: { fill: "#8fb0d0", ring: "#6a98c6", label: "Domain" },
+  topic: { fill: "#bed0e2", ring: "#6a98c6", label: "Topic" },
+  country: { fill: "#b4d0d6", ring: "#3c7080", label: "Country" },
+  mission: { fill: "#e6cfa6", ring: "#cfa365", label: "Mission" },
+  technology: { fill: "#b2d6c8", ring: "#7fb8a4", label: "Technology" },
+  method: { fill: "#d6e9e1", ring: "#7fb8a4", label: "Method" },
+  organization: { fill: "#d8e8ec", ring: "#6e9ca8", label: "Organization" },
 };
 
 type SimNode = GraphNode & SimulationNodeDatum;
@@ -77,7 +77,7 @@ export function KnowledgeGraph({ nodes, edges, selected, expanded, onSelect }: {
         {simLinks.map((l) => {
           const s = l.source as SimNode, t = l.target as SimNode;
           const on = focus && (s.id === focus || t.id === focus);
-          return <line key={`${s.id}>${t.id}`} x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? "#7a68b8" : "#bfaeea"}
+          return <line key={`${s.id}>${t.id}`} x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? "#3f78b0" : "#8fb0d0"}
             strokeOpacity={focus ? (on ? 0.85 : 0.12) : 0.45} strokeWidth={0.8 + 3 * (l.weight / maxW)} />;
         })}
       </g>
@@ -93,11 +93,11 @@ export function KnowledgeGraph({ nodes, edges, selected, expanded, onSelect }: {
             opacity={dim ? 0.3 : 1} style={{ transition: "opacity .2s" }}
             onClick={() => onSelect(n.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(n.id))}
             onMouseEnter={() => setHover(n.id)} onMouseLeave={() => setHover(null)}>
-            <circle r={r + 5} fill="none" stroke={isSel ? "#5f4f9c" : "transparent"} strokeWidth={2} strokeDasharray={expanded.has(n.id) ? undefined : "3 3"} />
+            <circle r={r + 5} fill="none" stroke={isSel ? "#2c5f94" : "transparent"} strokeWidth={2} strokeDasharray={expanded.has(n.id) ? undefined : "3 3"} />
             <circle r={r} fill={st.fill} stroke={st.ring} strokeWidth={1.5} />
             {n.kind === "root"
               ? <text textAnchor="middle" y={4} className="pointer-events-none fill-white text-[9px] font-semibold tracking-widest">SPACE</text>
-              : showLabel && <text textAnchor="middle" y={r + 13} className="pointer-events-none fill-navy-900 text-[10px] font-medium [paint-order:stroke] [stroke:#fbf8f3] [stroke-width:3px]">
+              : showLabel && <text textAnchor="middle" y={r + 13} className="pointer-events-none fill-navy-900 text-[10px] font-medium [paint-order:stroke] [stroke:#e7edf1] [stroke-width:3px]">
                   {n.label.length > 26 ? `${n.label.slice(0, 25)}…` : n.label}
                 </text>}
           </g>

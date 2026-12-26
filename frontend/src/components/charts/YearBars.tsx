@@ -15,7 +15,7 @@ export function YearBars({ data, label = "Papers per year" }: { data: YearCount[
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={padL} x2={W} y1={y(t)} y2={y(t)} stroke="#ece6fb" />
+            <line x1={padL} x2={W} y1={y(t)} y2={y(t)} stroke="#dae4ee" />
             <text x={padL - 6} y={y(t) + 4} textAnchor="end" className="fill-navy-500 text-[10px] tabular-nums">{t}</text>
           </g>
         ))}
@@ -25,7 +25,7 @@ export function YearBars({ data, label = "Papers per year" }: { data: YearCount[
             <g key={d.year} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               <rect x={padL + i * bw} y={padT} width={bw} height={H - padB - padT} fill="transparent" />
               <rect x={x} y={y(d.count)} width={w} height={Math.max(0, H - padB - y(d.count))} rx={4}
-                fill={on ? "#7a68b8" : "#bfaeea"} className="transition-colors" />
+                fill={on ? "#3f78b0" : "#8fb0d0"} className="transition-colors" />
               {on && <text x={x + w / 2} y={y(d.count) - 5} textAnchor="middle" className="fill-navy-900 text-[11px] font-semibold tabular-nums">{d.count}</text>}
               {(i % 2 === 0 || data.length <= 8) && (
                 <text x={x + w / 2} y={H - 8} textAnchor="middle" className="fill-navy-500 text-[10px] tabular-nums">{d.year}</text>

@@ -25,11 +25,11 @@ export function PaperAsk({ paperId }: { paperId: string }) {
       <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); void ask(q); }}>
         <label htmlFor="paper-q" className="sr-only">Question about this paper</label>
         <input id="paper-q" value={q} onChange={(e) => setQ(e.target.value)} maxLength={1000} placeholder="Ask a question about this paper…"
-          className="h-11 flex-1 rounded-full border border-lavender-100 bg-white/70 px-4 text-sm focus:outline-none focus:ring-4 focus:ring-lavender-200/70" />
-        <button type="submit" disabled={!q.trim() || state.s === "loading"} className="h-11 rounded-full bg-violet-500 px-5 text-sm font-medium text-white hover:bg-violet-600 disabled:opacity-40">Ask</button>
+          className="h-11 flex-1 rounded-md border border-lavender-100 bg-white/70 px-4 text-sm focus:outline-none focus:ring-4 focus:ring-lavender-200/70" />
+        <button type="submit" disabled={!q.trim() || state.s === "loading"} className="h-11 rounded-md bg-violet-500 px-5 text-sm font-medium text-white hover:bg-violet-600 disabled:opacity-40">Ask</button>
       </form>
       <div className="mt-2 flex flex-wrap gap-1.5">
-        {SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => void ask(s)} className="rounded-full bg-white/60 px-3 py-1 text-xs text-navy-700 hover:bg-white">{s}</button>)}
+        {SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => void ask(s)} className="rounded-md bg-white/60 px-3 py-1 text-xs text-navy-700 hover:bg-white">{s}</button>)}
       </div>
       <div className="mt-4" aria-live="polite">
         {state.s === "loading" && <CosmicLoader label="Reading the paper…" />}

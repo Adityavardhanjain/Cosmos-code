@@ -27,9 +27,9 @@ export function EntityPapers({ filter, explorerHref }: { filter: PaperQuery; exp
         onSort={(k) => { setPage(1); setSort((p) => ({ sort: k, order: p.sort === k && p.order === "desc" ? "asc" : "desc" })); }} />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
         <div className="flex items-center gap-2">
-          <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-full px-3 py-1 hover:bg-white/70 disabled:opacity-40" aria-label="Previous page">‹</button>
+          <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md px-3 py-1 hover:bg-white/70 disabled:opacity-40" aria-label="Previous page">‹</button>
           <span className="tabular-nums text-navy-500">Page {page} of {pages}</span>
-          <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} className="rounded-full px-3 py-1 hover:bg-white/70 disabled:opacity-40" aria-label="Next page">›</button>
+          <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} className="rounded-md px-3 py-1 hover:bg-white/70 disabled:opacity-40" aria-label="Next page">›</button>
         </div>
         <Link to={explorerHref} className="font-medium text-violet-600 hover:underline">Open all {total.toLocaleString()} in Research Explorer →</Link>
       </div>

@@ -56,7 +56,7 @@ function SkyToggle() {
       </span>
       {mode === "auto" && (
         <span aria-hidden title="Follows the clock: night from 7 pm to 6 am"
-          className="absolute -bottom-1.5 -right-2 rounded-full bg-[#7c5ce0] px-[3px] text-[0.45rem] font-bold uppercase leading-[0.7rem] tracking-wide text-[#ffffff] shadow">auto</span>
+          className="absolute -bottom-1.5 -right-2 rounded-full bg-[#245a8c] px-[3px] text-[0.45rem] font-bold uppercase leading-[0.7rem] tracking-wide text-[#ffffff] shadow">auto</span>
       )}
     </button>
   );
@@ -64,10 +64,10 @@ function SkyToggle() {
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-[0.2em] text-navy-900">
+    <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-[0.14em] text-navy-900">
       <span aria-hidden className="relative inline-block h-6 w-6">
-        <span className="absolute inset-1 rounded-full bg-gradient-to-br from-lavender-300 to-blush-200" />
-        <span className="absolute inset-0 rotate-[-20deg] rounded-[50%] border border-violet-500/60 [transform:rotate(-20deg)_scaleY(0.4)]" />
+        <span className="absolute inset-1 rounded-full bg-gradient-to-br from-[#bfaeea] to-[#f5cfdb]" />
+        <span className="absolute inset-0 rotate-[-20deg] rounded-[50%] border border-[#8f7fd0] [transform:rotate(-20deg)_scaleY(0.4)]" />
       </span>
       COSMOS
     </Link>
@@ -78,13 +78,13 @@ export function AppShell() {
   const [open, setOpen] = useState(false);
   const stats = useAsync(() => api.getStats(), []);
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors ${isActive ? "bg-lavender-100 font-semibold text-violet-600" : "text-navy-500 hover:bg-white/70 hover:text-navy-900"}`;
+    `whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors ${isActive ? "bg-lavender-100 font-semibold text-violet-600" : "text-navy-500 hover:bg-white/70 hover:text-navy-900"}`;
 
   return (
     <div className="flex min-h-screen flex-col">
       <CosmicBackground />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 glass px-4 py-2">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-white/60 bg-cream/70 backdrop-blur-lg">
+      <header className="sticky top-0 z-40 border-b border-lavender-200/70 bg-cream">
         <div className="container-cosmos flex h-16 items-center justify-between gap-4">
           <Logo />
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
@@ -93,7 +93,7 @@ export function AppShell() {
           <div className="flex items-center gap-2">
             <SkyToggle />
             {stats.status === "ready" && stats.data.synthetic && (
-              <span title="Synthetic demo records — not real research" className="rounded-full bg-blush-100 px-2.5 py-1 text-xs font-semibold text-navy-700">Demo data</span>
+              <span title="Synthetic demo records — not real research" className="rounded-md bg-blush-100 px-2.5 py-1 text-xs font-semibold text-navy-700">Demo data</span>
             )}
             <button className="rounded-full p-2 text-navy-700 hover:bg-white/70 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
               <span className="sr-only">Toggle navigation</span>
@@ -108,7 +108,7 @@ export function AppShell() {
         )}
       </header>
       <main id="main" className="flex-1"><Outlet /></main>
-      <footer className="mt-24 border-t border-white/60 bg-white/40 py-10 text-sm text-navy-500">
+      <footer className="mt-24 border-t border-lavender-200/70 bg-white/40 py-10 text-sm text-navy-500">
         <div className="container-cosmos flex flex-wrap items-center justify-between gap-4">
           <p><span className="font-display font-semibold tracking-[0.2em] text-navy-700">COSMOS</span> · Explore humanity's knowledge beyond Earth.</p>
           <p>Signals are derived from the corpus and are not validated scientific conclusions.</p>

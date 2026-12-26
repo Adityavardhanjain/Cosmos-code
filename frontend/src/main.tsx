@@ -29,7 +29,7 @@ function RouteErrorFallback() {
       <p className="eyebrow">Something went wrong</p>
       <h1 className="mt-2 text-2xl font-semibold text-navy-900">We hit an unexpected orbit</h1>
       <p className="mt-2 text-sm text-navy-500">Try refreshing the page or returning to the Explore view.</p>
-      <a href="/" className="mt-6 inline-block rounded-full bg-violet-500 px-5 py-2 text-sm font-medium text-white hover:bg-violet-600">
+      <a href="/" className="mt-6 inline-block rounded-md bg-violet-500 px-5 py-2 text-sm font-medium text-white hover:bg-violet-600">
         Back to COSMOS
       </a>
     </div>

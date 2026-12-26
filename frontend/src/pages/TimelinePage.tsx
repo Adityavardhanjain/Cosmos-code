@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { SkyPainting } from "../components/cosmic/PaintedSky";
 import { YearBars } from "../components/charts/YearBars";
 import { GlassCard, SectionHeader } from "../components/ui/primitives";
 import { useAsync } from "../hooks/useAsync";
@@ -98,10 +99,12 @@ export function TimelinePage() {
 
   return (
     <div className="container-cosmos py-10">
-      <header className="rounded-[2rem] bg-gradient-to-br from-lavender-100 via-white/70 to-dusty-100 p-8">
-        <p className="eyebrow">1930 → today</p>
-        <h1 className="mt-2 text-3xl font-semibold text-navy-900 sm:text-4xl">Space research timeline</h1>
-        <p className="mt-3 max-w-2xl text-navy-700">
+      <header className="relative isolate overflow-hidden rounded-2xl bg-[#0e1b35] p-8">
+        <SkyPainting className="absolute inset-0 -z-10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1528]/85 via-[#0b1528]/50 to-transparent" />
+        <p className="font-display text-lg italic text-[#e2c860]">1930 → today</p>
+        <h1 className="mt-2 text-3xl font-semibold text-[#f6f0dc] sm:text-5xl">Space research timeline</h1>
+        <p className="mt-3 max-w-2xl text-[#dbe3ea]">
           The big moments in space science, from the discovery of Pluto to today's missions. Where COSMOS has papers about a mission, you can jump straight to them.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -113,7 +116,7 @@ export function TimelinePage() {
           ))}
         </div>
         <nav aria-label="Jump to decade" className="mt-4 flex flex-wrap gap-1.5 text-sm">
-          {decades.map((d) => <a key={d} href={`#d${d}`} className="rounded-full bg-white/60 px-3 py-1 text-navy-700 hover:bg-white">{d}s</a>)}
+          {decades.map((d) => <a key={d} href={`#d${d}`} className="rounded-md bg-white px-3 py-1 text-navy-700 hover:text-violet-600">{d}s</a>)}
         </nav>
       </header>
 

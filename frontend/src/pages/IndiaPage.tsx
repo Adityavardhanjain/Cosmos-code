@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SkyPainting } from "../components/cosmic/PaintedSky";
 import { YearBars } from "../components/charts/YearBars";
 import { EmergingTopicCard } from "../components/research/cards";
 import { RankedList } from "../components/research/RankedList";
@@ -66,7 +67,7 @@ function Body({ p }: { p: EntityProfile }) {
   ];
   return (
     <>
-      <dl className="container-cosmos -mt-8 grid gap-3 sm:grid-cols-3">
+      <dl className="container-cosmos mt-4 grid gap-3 sm:grid-cols-3">
         {stats.map(([v, l]) => (
           <GlassCard key={l} className="p-5">
             <dt className="sr-only">{l}</dt>
@@ -123,20 +124,22 @@ export function IndiaPage() {
   return (
     <>
       <section className="container-cosmos pt-6 sm:pt-10">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ffe2c6] via-[#f3eeff] to-[#d6f5dd] shadow-glass">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-[#0e1b35]">
+          <SkyPainting className="absolute inset-0 -z-10" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1528]/85 via-[#0b1528]/50 to-transparent" />
 <div className="px-6 pb-20 pt-14 sm:px-12 sm:pb-24 sm:pt-20">
-            <nav aria-label="Breadcrumb" className="text-sm text-[#4a4470]">
-              <Link to="/countries" className="hover:text-[#6d4bd8]">Countries</Link> <span aria-hidden>/</span> India
+            <nav aria-label="Breadcrumb" className="text-sm text-[#b9c8d6]">
+              <Link to="/countries" className="hover:text-[#ffffff]">Countries</Link> <span aria-hidden>/</span> India
             </nav>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-[#1b1740] sm:text-6xl">
+            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-[#f6f0dc] sm:text-6xl">
               <IndiaFlag className="mr-4 h-9 w-[3.25rem] align-[-0.1em]" />India in space research
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-[#2d2850]">
+            <p className="mt-4 max-w-2xl text-lg text-[#dbe3ea]">
               Papers by authors at Indian institutes, from ISRO centres to universities, and the missions they study. Country comes from author affiliations, never guessed from the text.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to={papersHref({ country: COUNTRY })} className="rounded-full bg-[#7c5ce0] px-5 py-2.5 font-medium text-[#ffffff] hover:bg-[#6d4bd8]">Browse all Indian papers</Link>
-              <Link to={`/assistant?q=${encodeURIComponent("What is India researching in space science?")}`} className="rounded-full bg-[#ffffff]/70 px-5 py-2.5 font-medium text-[#1b1740] hover:bg-[#ffffff]">Ask the assistant</Link>
+              <Link to={papersHref({ country: COUNTRY })} className="rounded-md bg-[#e2c860] px-5 py-2.5 font-medium text-[#101c30] hover:bg-[#f0dc8c]">Browse all Indian papers</Link>
+              <Link to={`/assistant?q=${encodeURIComponent("What is India researching in space science?")}`} className="rounded-md border border-[#7f9ab4] px-5 py-2.5 font-medium text-[#f6f0dc] hover:border-[#f6f0dc]">Ask the assistant</Link>
             </div>
           </div>
         </div>

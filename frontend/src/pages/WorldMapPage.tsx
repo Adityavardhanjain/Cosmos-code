@@ -35,7 +35,7 @@ const ALIAS: Record<string, string> = {
 };
 
 // Fixed colours so the map reads the same in the day and night themes.
-const SCALE = ["#ece8fb", "#d9cff7", "#c2b0f0", "#a68de6", "#8a6bd8", "#6d4fc2"];
+const SCALE = ["#d6e3ee", "#b3cbe0", "#8cb0d0", "#6593be", "#4177a8", "#245a8c"];
 const EMPTY = "#cfcdd8";
 const W = 960, H = 470;
 
@@ -63,8 +63,8 @@ function CountryPanel({ c }: { c: CountrySummary }) {
         </AsyncView>
       </div>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
-        <Link to={`/countries/${c.id}`} className="rounded-full bg-violet-500 px-4 py-1.5 font-medium text-[#ffffff] hover:bg-violet-600">Open country page</Link>
-        <Link to={`/papers?${new URLSearchParams({ country: c.name })}`} className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">See papers</Link>
+        <Link to={`/countries/${c.id}`} className="rounded-md bg-violet-500 px-4 py-1.5 font-medium text-white hover:bg-violet-600">Open country page</Link>
+        <Link to={`/papers?${new URLSearchParams({ country: c.name })}`} className="rounded-md bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">See papers</Link>
       </div>
     </GlassCard>
   );
@@ -93,7 +93,7 @@ function MapView({ countries }: { countries: CountrySummary[] }) {
               const isSel = selected && c && c.id === selected.id;
               return (
                 <path key={i} d={path(f) ?? ""} fill={colour(c?.paper_count ?? 0, max)}
-                  stroke={isSel ? "#3b2a7a" : "#ffffff"} strokeWidth={isSel ? 1.6 : 0.5}
+                  stroke={isSel ? "#e2c860" : "#ffffff"} strokeWidth={isSel ? 1.6 : 0.5}
                   className={c ? "cursor-pointer transition-opacity hover:opacity-80" : ""}
                   onMouseMove={(e) => {
                     const box = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
@@ -104,7 +104,7 @@ function MapView({ countries }: { countries: CountrySummary[] }) {
             })}
           </svg>
           {hover && (
-            <div className="pointer-events-none absolute rounded-xl bg-[#1f1840] px-3 py-1.5 text-xs text-[#ffffff] shadow-lg"
+            <div className="pointer-events-none absolute rounded-xl bg-[#101c30] px-3 py-1.5 text-xs text-[#ffffff] shadow-lg"
               style={{ left: hover.x + 16, top: hover.y + 8 }}>
               <span className="font-semibold">{hover.name}</span>: {hover.n ? `${hover.n.toLocaleString()} papers` : "no papers in COSMOS"}
             </div>

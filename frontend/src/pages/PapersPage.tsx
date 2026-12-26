@@ -119,11 +119,11 @@ export function PapersPage() {
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="table-search" className="sr-only">Keyword filter</label>
             <input id="table-search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Filter by keyword…"
-              className="glass h-10 min-w-[12rem] flex-1 rounded-full px-4 text-sm focus:outline-none focus:ring-4 focus:ring-lavender-200/70" />
+              className="glass h-10 min-w-[12rem] flex-1 rounded-md px-4 text-sm focus:outline-none focus:ring-4 focus:ring-lavender-200/70" />
             <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}
-              className="glass h-10 rounded-full px-4 text-sm font-medium text-navy-700 lg:hidden">Filters</button>
+              className="glass h-10 rounded-md px-4 text-sm font-medium text-navy-700 lg:hidden">Filters</button>
             <details className="relative">
-              <summary className="glass flex h-10 cursor-pointer list-none items-center rounded-full px-4 text-sm font-medium text-navy-700">Columns</summary>
+              <summary className="glass flex h-10 cursor-pointer list-none items-center rounded-md px-4 text-sm font-medium text-navy-700">Columns</summary>
               <div className="glass absolute right-0 z-20 mt-2 w-48 bg-white/95 p-2">
                 {COLUMNS.map((c) => (
                   <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm hover:bg-lavender-50">
@@ -177,7 +177,7 @@ export function PapersPage() {
 function Pagination({ page, total, size, onPage, onSize }: { page: number; total: number; size: number; onPage: (p: number) => void; onSize: (s: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / size));
   const nums = Array.from(new Set([1, page - 1, page, page + 1, pages])).filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
-  const btn = "grid h-9 min-w-9 place-items-center rounded-full px-3 text-sm transition";
+  const btn = "grid h-9 min-w-9 place-items-center rounded-md px-3 text-sm transition";
   return (
     <nav aria-label="Pagination" className="mt-4 flex flex-wrap items-center justify-between gap-3">
       <label className="flex items-center gap-2 text-sm text-navy-500">

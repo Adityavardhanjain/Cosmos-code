@@ -109,7 +109,7 @@ export function AssistantPage() {
         </div>
         <div className="mt-1.5 flex flex-wrap items-center gap-2 px-2">
           <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}
-            className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-navy-700 hover:bg-white">
+            className="rounded-md bg-white/70 px-3 py-1 text-xs font-medium text-navy-700 hover:bg-white">
             Filters{activeCount(filters) ? ` (${activeCount(filters)})` : ""}
           </button>
           {lastQ && <SaveSearchButton label={lastQ} kind="assistant" />}

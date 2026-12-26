@@ -47,11 +47,11 @@ export function Recommendations({ set }: { set: RecommendationSet }) {
               <h3 className="font-semibold leading-snug">
                 <Link to={`/papers/${r.paper.paper_id}`} className="hover:text-violet-600">{r.paper.title}</Link>
               </h3>
-              <span className="shrink-0 rounded-full bg-lavender-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-violet-600">{r.score}%</span>
+              <span className="shrink-0 rounded-md bg-lavender-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-violet-600">{r.score}%</span>
             </div>
             <p className="text-xs text-navy-500">{r.paper.publication_year}{r.paper.country ? ` · ${r.paper.country}` : ""}</p>
             <ul className="flex flex-wrap gap-1.5 text-xs">
-              {r.reasons.map((x) => <li key={x} className="rounded-full bg-white/80 px-2 py-0.5 text-navy-700">{x}</li>)}
+              {r.reasons.map((x) => <li key={x} className="rounded-md bg-white/80 px-2 py-0.5 text-navy-700">{x}</li>)}
             </ul>
             <Signals s={r.signals} lexical={set.method === "lexical"} />
           </GlassCard>

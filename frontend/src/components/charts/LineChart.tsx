@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const SERIES_COLORS = ["#7a68b8", "#5d86b8", "#c9708f", "#3f9c7a", "#b98a2e", "#8a7f9e"];
+export const SERIES_COLORS = ["#3f78b0", "#5d86b8", "#a8763a", "#3f9c7a", "#b98a2e", "#8a7f9e"];
 
 export interface Series { id: string; label: string; values: number[] }
 
@@ -23,7 +23,7 @@ export function LineChart({ years, series, format = (v) => String(v), label }: {
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#ece6fb" />
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#dae4ee" />
             <text x={L - 6} y={y(t) + 4} textAnchor="end" className="fill-navy-500 text-[10px] tabular-nums">{format(t)}</text>
           </g>
         ))}
@@ -33,7 +33,7 @@ export function LineChart({ years, series, format = (v) => String(v), label }: {
             <rect x={x(i) - (W - L - R) / years.length / 2} y={T} width={(W - L - R) / years.length} height={H - B - T} fill="transparent" onMouseEnter={() => setHover(i)} />
           </g>
         ))}
-        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke="#bfaeea" strokeDasharray="3 3" />}
+        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke="#8fb0d0" strokeDasharray="3 3" />}
         {series.map((s, si) => (
           <g key={s.id}>
             <path d={s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ")} fill="none"

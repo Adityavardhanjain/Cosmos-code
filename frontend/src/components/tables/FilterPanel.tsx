@@ -21,7 +21,7 @@ function FacetGroup({ label, options, selected, onChange }: {
       <legend className="w-full">
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
           className="flex w-full items-center justify-between text-sm font-semibold text-navy-700">
-          <span>{label}{selected.length > 0 && <span className="ml-1.5 rounded-full bg-lavender-100 px-1.5 text-xs text-violet-600">{selected.length}</span>}</span>
+          <span>{label}{selected.length > 0 && <span className="ml-1.5 rounded-md bg-lavender-100 px-1.5 text-xs text-violet-600">{selected.length}</span>}</span>
           <span aria-hidden className={`transition-transform ${open ? "rotate-90" : ""}`}>›</span>
         </button>
       </legend>

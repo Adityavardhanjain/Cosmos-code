@@ -67,11 +67,11 @@ function Header({ p }: { p: Paper }) {
       </dl>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
         {doiHref
-          ? <a href={doiHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-violet-500 px-4 py-1.5 font-medium text-white hover:bg-violet-600">DOI: {p.doi}</a>
-          : <span className="rounded-full bg-white/60 px-4 py-1.5 text-navy-500">No DOI available</span>}
-        {openAccessHref && <a href={openAccessHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-mint-100 px-4 py-1.5 font-medium text-navy-900 hover:bg-mint-200">Read free (open access)</a>}
-        {p.doi && <a href={`https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Find on Google Scholar</a>}
-        {sourceHref && <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Source</a>}
+          ? <a href={doiHref} target="_blank" rel="noopener noreferrer" className="rounded-md bg-violet-500 px-4 py-1.5 font-medium text-white hover:bg-violet-600">DOI: {p.doi}</a>
+          : <span className="rounded-md bg-white/60 px-4 py-1.5 text-navy-500">No DOI available</span>}
+        {openAccessHref && <a href={openAccessHref} target="_blank" rel="noopener noreferrer" className="rounded-md bg-mint-100 px-4 py-1.5 font-medium text-navy-900 hover:bg-mint-200">Read free (open access)</a>}
+        {p.doi && <a href={`https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`} target="_blank" rel="noopener noreferrer" className="rounded-md bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Find on Google Scholar</a>}
+        {sourceHref && <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="rounded-md bg-white/70 px-4 py-1.5 text-navy-700 hover:bg-white">Source</a>}
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         <SavePaperButton paper={p} />

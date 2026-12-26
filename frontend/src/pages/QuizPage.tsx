@@ -224,9 +224,9 @@ function RoundView({ r, onDone }: { r: Round; onDone: (correct: boolean) => void
           <p className="font-display text-4xl font-bold tracking-[0.3em] text-violet-600">{r.scrambled}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <input value={guess} onChange={(e) => setGuess(e.target.value)} disabled={result !== null} placeholder="Your answer"
-              aria-label="Your answer" className="min-w-0 flex-1 rounded-full bg-white/80 px-4 py-2.5 text-navy-900 shadow-glass outline-none focus:ring-2 focus:ring-lavender-300" />
-            <button type="submit" disabled={result !== null} className="rounded-full bg-violet-500 px-5 py-2.5 font-medium text-white hover:bg-violet-600 disabled:opacity-50">Check</button>
-            {!showHint && result === null && <button type="button" onClick={() => setShowHint(true)} className="rounded-full bg-white/70 px-4 py-2.5 text-sm text-navy-700">Hint</button>}
+              aria-label="Your answer" className="min-w-0 flex-1 rounded-md bg-white/80 px-4 py-2.5 text-navy-900 shadow-glass outline-none focus:ring-2 focus:ring-lavender-300" />
+            <button type="submit" disabled={result !== null} className="rounded-md bg-violet-500 px-5 py-2.5 font-medium text-white hover:bg-violet-600 disabled:opacity-50">Check</button>
+            {!showHint && result === null && <button type="button" onClick={() => setShowHint(true)} className="rounded-md bg-white/70 px-4 py-2.5 text-sm text-navy-700">Hint</button>}
           </div>
           {showHint && <p className="mt-3 text-sm text-navy-500">Hint: {r.hint}</p>}
         </form>
@@ -239,7 +239,7 @@ function RoundView({ r, onDone }: { r: Round; onDone: (correct: boolean) => void
           </p>
           <p className="mt-1 text-sm text-navy-700">{r.explain}</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" autoFocus onClick={() => onDone(result)} className="rounded-full bg-violet-500 px-5 py-2 font-medium text-white hover:bg-violet-600">Next →</button>
+            <button type="button" autoFocus onClick={() => onDone(result)} className="rounded-md bg-violet-500 px-5 py-2 font-medium text-white hover:bg-violet-600">Next →</button>
             {r.link && <Link to={r.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-violet-600 hover:underline">Open the research ↗</Link>}
           </div>
         </div>
@@ -299,10 +299,10 @@ export function QuizPage() {
       <p className="mt-2 text-navy-500">Every puzzle is built from real papers in COSMOS, so the answers come from the data. New puzzles every game, and new papers every Sunday.</p>
 
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
-        <span className="rounded-full bg-white/70 px-3 py-1.5 text-navy-700">Score <b className="tabular-nums">{score}</b></span>
-        <span className="rounded-full bg-white/70 px-3 py-1.5 text-navy-700">Streak {streak > 0 ? "🔥".repeat(Math.min(streak, 5)) : "—"}</span>
-        <span className="rounded-full bg-white/70 px-3 py-1.5 text-navy-700">Best <b className="tabular-nums">{best}</b></span>
-        {rounds && !finished && <span className="rounded-full bg-lavender-100 px-3 py-1.5 text-violet-600">Puzzle {i + 1} of {total}</span>}
+        <span className="rounded-md bg-white/70 px-3 py-1.5 text-navy-700">Score <b className="tabular-nums">{score}</b></span>
+        <span className="rounded-md bg-white/70 px-3 py-1.5 text-navy-700">Streak {streak > 0 ? "🔥".repeat(Math.min(streak, 5)) : "—"}</span>
+        <span className="rounded-md bg-white/70 px-3 py-1.5 text-navy-700">Best <b className="tabular-nums">{best}</b></span>
+        {rounds && !finished && <span className="rounded-md bg-lavender-100 px-3 py-1.5 text-violet-600">Puzzle {i + 1} of {total}</span>}
       </div>
       {rounds && !finished && (
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/60" aria-hidden>
@@ -321,8 +321,8 @@ export function QuizPage() {
             <h2 className="mt-3 text-3xl font-bold text-navy-900">{rank[1]}</h2>
             <p className="mt-2 text-navy-700">You solved {correct} of {total} puzzles · {score} points{score >= best && score > 0 ? " · new best!" : ""}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => setGame((g) => g + 1)} className="rounded-full bg-violet-500 px-6 py-2.5 font-medium text-white hover:bg-violet-600">Play again</button>
-              <Link to="/missions" className="rounded-full bg-white/70 px-6 py-2.5 font-medium text-navy-700 hover:bg-white">Explore missions</Link>
+              <button type="button" onClick={() => setGame((g) => g + 1)} className="rounded-md bg-violet-500 px-6 py-2.5 font-medium text-white hover:bg-violet-600">Play again</button>
+              <Link to="/missions" className="rounded-md bg-white/70 px-6 py-2.5 font-medium text-navy-700 hover:bg-white">Explore missions</Link>
             </div>
           </div>
         )}

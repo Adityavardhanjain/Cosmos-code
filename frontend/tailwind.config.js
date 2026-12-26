@@ -19,10 +19,11 @@ export default {
         navy: shades("navy", [500, 700, 900]),
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', "sans-serif"],
+        sans: ['"Source Sans 3"', "system-ui", "sans-serif"],
+        display: ["Alegreya", "Georgia", "serif"],
       },
-      boxShadow: { glass: "0 8px 32px -12px rgba(77, 72, 140, 0.18)" },
+      borderRadius: { xl: "0.375rem", "2xl": "0.5rem", "3xl": "0.625rem" },
+      boxShadow: { glass: "0 1px 2px rgba(16, 28, 48, 0.08)" },
       keyframes: {
         orbit: { to: { transform: "rotate(360deg)" } },
         twinkle: { "0%,100%": { opacity: 0.25 }, "50%": { opacity: 0.9 } },

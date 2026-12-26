@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
-import { RingedPlanet } from "../components/cosmic/CosmicBackground";
+import { CutStar, MoonPainting, SkyPainting } from "../components/cosmic/PaintedSky";
 import { DomainArt } from "../components/cosmic/Illustrations";
-import { OrbitalDecoration } from "../components/cosmic/OrbitalDecoration";
 import { CountryTable } from "../components/research/CountryTable";
 import { EmergingTopicCard, PaperCard } from "../components/research/cards";
 import { TopicConstellation } from "../components/research/TopicConstellation";
@@ -28,38 +27,48 @@ const ASK = [
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
+/** Small yellow stars: left %, top %, size in px. Kept to the right and the edges, clear of the text. */
+const SMALL_STARS = [[2, 9, 26], [52, 5, 24], [58, 20, 34], [67, 8, 28], [94, 12, 36], [73, 50, 38], [60, 57, 28], [90, 58, 30], [97, 40, 24], [81, 68, 26], [3, 74, 30], [54, 40, 22]];
+
+function QuestionList({ title, items, to }: { title: string; items: string[]; to: string }) {
+  return (
+    <div>
+      <p className="font-display text-lg italic text-[#e2c860]">{title}</p>
+      <ul className="mt-1.5 space-y-1.5">
+        {items.map((q) => (
+          <li key={q}><Link to={`${to}?q=${encodeURIComponent(q)}`} className="text-[#dbe3ea] underline decoration-[#5d7c9c] underline-offset-4 hover:text-[#ffffff] hover:decoration-[#e2c860]">{q}</Link></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The painting is always a night sky, so its colours are fixed rather than taken from the theme. */
 function Hero() {
   return (
-    <section className="relative overflow-hidden pb-16 pt-16 sm:pt-24">
-      <div aria-hidden className="absolute -right-24 top-6 hidden h-[28rem] w-[28rem] md:block">
-        <OrbitalDecoration className="absolute inset-0 opacity-80" />
-        <RingedPlanet className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 animate-float" />
+    <section className="relative isolate mb-14 overflow-hidden bg-[#0e1b35] pb-[max(14rem,24vw)] pt-14 sm:pt-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <SkyPainting className="absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b1528]/80 via-[#0b1528]/45 to-transparent" />
+        <MoonPainting className="absolute bottom-0 left-1/2 w-[max(100%,56rem)] max-w-none -translate-x-1/2" />
+        <div className="absolute inset-0 hidden md:block">
+          {SMALL_STARS.map(([x, y, s], i) => (
+            <span key={i} className="absolute" style={{ left: `${x}%`, top: `${y}%`, width: s }}><CutStar seed={i + 3} fill="#c9c274" edge="#5e6440" /></span>
+          ))}
+          <CutStar points={6} seed={12} inner={0.4} fill="#dcb84a" edge="#f0dc94" scribble="#c4965a" className="absolute right-[9%] top-[15%] w-44 lg:w-52" />
+          <CutStar points={8} seed={5} inner={0.4} fill="#a9adab" edge="#d5d7d2" scribble="#8b908f" className="absolute right-[29%] top-[32%] w-28 lg:w-32" />
+          <CutStar points={8} seed={9} inner={0.5} fill="#124052" edge="#7fa3a8" scribble="#7f9a86" className="absolute right-[13%] top-[49%] w-28 lg:w-36" />
+        </div>
       </div>
-      <div className="container-cosmos relative">
-        <p className="eyebrow animate-rise">Space Research Intelligence</p>
-        <h1 className="mt-3 max-w-3xl animate-rise text-4xl font-bold leading-[1.05] text-navy-900 sm:text-6xl">
-          Explore humanity's knowledge <span className="bg-gradient-to-r from-violet-500 to-blush-300 bg-clip-text text-transparent">beyond Earth.</span>
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-navy-500">
+      <div className="container-cosmos">
+        <h1 className="max-w-2xl text-5xl font-semibold leading-[1.02] text-[#f6f0dc] sm:text-7xl">Explore humanity's knowledge beyond Earth</h1>
+        <p className="mt-5 max-w-xl text-lg text-[#dbe3ea]">
           Research papers transformed into an interactive map of space science, spacecraft technology and discovery.
         </p>
-        <div className="mt-8 max-w-2xl"><SearchBar /></div>
-        <div className="mt-4 flex max-w-3xl flex-wrap gap-2" aria-label="Example questions">
-          {EXAMPLES.map((q) => (
-            <Link key={q} to={`/search?q=${encodeURIComponent(q)}`}
-              className="rounded-full border border-lavender-200 bg-white/60 px-3 py-1.5 text-sm text-navy-700 transition hover:border-lavender-300 hover:bg-white">
-              {q}
-            </Link>
-          ))}
-        </div>
-        <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-2" aria-label="Ask the research assistant">
-          <span className="text-sm font-medium text-navy-500">Ask the assistant:</span>
-          {ASK.map((q) => (
-            <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`}
-              className="rounded-full bg-lavender-100 px-3 py-1.5 text-sm text-violet-600 transition hover:bg-lavender-200">
-              {q}
-            </Link>
-          ))}
+        <div className="mt-8 max-w-xl"><SearchBar /></div>
+        <div className="mt-8 grid max-w-3xl gap-x-10 gap-y-6 sm:grid-cols-[3fr_2fr] md:max-w-2xl">
+          <QuestionList title="Search for" items={EXAMPLES} to="/search" />
+          <QuestionList title="Ask the assistant" items={ASK} to="/assistant" />
         </div>
       </div>
     </section>
@@ -197,15 +206,15 @@ function SpacecraftGallery() {
 function IndiaBanner() {
   return (
     <section className="container-cosmos mb-12">
-      <Link to="/india" className="group flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#ffe2c6]/80 via-white/70 to-[#d6f5dd]/80 p-6 shadow-glass transition hover:-translate-y-0.5">
+      <Link to="/india" className="group flex flex-wrap items-center justify-between gap-4 glass p-6 transition hover:border-lavender-300">
         <div className="flex items-center gap-4">
           <IndiaFlag className="h-9 w-[3.25rem] shrink-0" />
           <div>
-            <p className="eyebrow">New · India in space research</p>
+            <p className="eyebrow">India in space research</p>
             <p className="text-lg font-semibold text-navy-900">Indian institutes, ISRO missions and every paper with an Indian affiliation</p>
           </div>
         </div>
-        <span className="rounded-full bg-violet-500 px-5 py-2.5 font-medium text-white group-hover:bg-violet-600">Explore India →</span>
+        <span className="rounded-md bg-violet-500 px-5 py-2.5 font-medium text-white group-hover:bg-violet-600">Explore India →</span>
       </Link>
     </section>
   );
@@ -236,12 +245,12 @@ export function ExplorePage() {
       <Global />
       <Recent />
       <section className="container-cosmos mt-20">
-        <GlassCard className="flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-lavender-100/80 to-mint-100/80 p-8">
+        <GlassCard className="flex flex-wrap items-center justify-between gap-4 p-8">
           <div>
             <p className="eyebrow">Research opportunities</p>
             <p className="mt-1 max-w-xl text-lg font-semibold text-navy-900">Find small but growing topic intersections worth a closer human look.</p>
           </div>
-          <Link to="/opportunities" className="rounded-full bg-violet-500 px-5 py-2.5 font-medium text-white hover:bg-violet-600">Explore signals</Link>
+          <Link to="/opportunities" className="rounded-md bg-violet-500 px-5 py-2.5 font-medium text-white hover:bg-violet-600">Explore signals</Link>
         </GlassCard>
       </section>
     </>

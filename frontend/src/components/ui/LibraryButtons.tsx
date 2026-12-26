@@ -4,7 +4,7 @@ import { apa, bibtex, exportPapers } from "../../lib/citation";
 import { useLibrary } from "../../lib/library";
 import type { Paper } from "../../types";
 
-const pill = "rounded-full px-4 py-1.5 text-sm transition";
+const pill = "rounded-md px-4 py-1.5 text-sm transition";
 
 export function SavePaperButton({ paper }: { paper: Paper }) {
   const lib = useLibrary();

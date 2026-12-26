@@ -65,7 +65,7 @@ const Sun = (p: { className?: string }) => (
     {Array.from({ length: 10 }, (_, i) => {
       const a = (i / 10) * Math.PI * 2;
       return <path key={i} d={`M${32 + Math.cos(a) * 15} ${32 + Math.sin(a) * 15}L${32 + Math.cos(a) * 21} ${32 + Math.sin(a) * 21}`}
-        style={{ stroke: "#f2b880" }} strokeWidth="2.2" strokeLinecap="round" />;
+        style={{ stroke: "#d9ad62" }} strokeWidth="2.2" strokeLinecap="round" />;
     })}
     <circle cx="32" cy="32" r="11" style={{ fill: "#ffd9a8" }} {...S} />
     <path d="M44 22c6-4 10 0 8 5" style={{ stroke: c("blush-300") }} strokeWidth="2" fill="none" strokeLinecap="round" />

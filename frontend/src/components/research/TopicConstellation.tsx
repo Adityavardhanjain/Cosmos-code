@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Domain, TopicLink, TopicSummary } from "../../types";
 
-const TONES = ["#bfaeea", "#9fb7d6", "#eaa9be", "#94d5bc", "#a08dd9", "#7895bf"];
+const TONES = ["#8fb0d0", "#6e9ca8", "#cfa365", "#7fb8a4", "#6a98c6", "#3c7080"];
 
 /**
  * Domains sit on an outer orbit; their topics cluster around them as stars sized by paper count.
@@ -35,14 +35,14 @@ export function TopicConstellation({ domains, topics, links }: { domains: Domain
   return (
     <figure className="glass relative overflow-hidden p-2">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label="Topic constellation">
-        <ellipse cx={cx} cy={cy} rx={300} ry={190} fill="none" stroke="#d9cef5" strokeDasharray="3 6" />
-        <circle cx={cx} cy={cy} r={34} fill="#ece6fb" />
+        <ellipse cx={cx} cy={cy} rx={300} ry={190} fill="none" stroke="#bed0e2" strokeDasharray="3 6" />
+        <circle cx={cx} cy={cy} r={34} fill="#dae4ee" />
         <text x={cx} y={cy + 4} textAnchor="middle" className="fill-violet-600 text-[11px] font-semibold tracking-widest">SPACE RESEARCH</text>
         {links.map((l) => {
           const a = layout.pos.get(l.source), b = layout.pos.get(l.target);
           if (!a || !b) return null;
           const on = active?.has(l.source) && active?.has(l.target) && (l.source === hover || l.target === hover);
-          return <line key={`${l.source}-${l.target}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={on ? "#7a68b8" : "#bfaeea"} strokeOpacity={on ? 0.9 : 0.25} strokeWidth={on ? 1.6 : 0.8} />;
+          return <line key={`${l.source}-${l.target}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={on ? "#3f78b0" : "#8fb0d0"} strokeOpacity={on ? 0.9 : 0.25} strokeWidth={on ? 1.6 : 0.8} />;
         })}
         {layout.dpos.map(({ d, x, y }) => (
           <text key={d.id} x={x} y={y + (y < cy ? -62 : 72)} textAnchor="middle" className="fill-navy-700 text-[12px] font-semibold">{d.name}</text>

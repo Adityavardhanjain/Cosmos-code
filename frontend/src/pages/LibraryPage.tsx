@@ -32,8 +32,8 @@ export function LibraryPage() {
                     <p className="text-xs text-navy-500">{KIND_LABEL[s.kind]} · saved {new Date(s.saved_at).toLocaleDateString()}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Link to={s.url} className="rounded-full bg-violet-500 px-4 py-1.5 text-sm font-medium text-white hover:bg-violet-600">Run</Link>
-                    <button type="button" onClick={() => lib.removeSearch(s.id)} className="rounded-full bg-white/70 px-4 py-1.5 text-sm text-navy-700 hover:bg-white">Remove</button>
+                    <Link to={s.url} className="rounded-md bg-violet-500 px-4 py-1.5 text-sm font-medium text-white hover:bg-violet-600">Run</Link>
+                    <button type="button" onClick={() => lib.removeSearch(s.id)} className="rounded-md bg-white/70 px-4 py-1.5 text-sm text-navy-700 hover:bg-white">Remove</button>
                   </div>
                 </div>
               ))}

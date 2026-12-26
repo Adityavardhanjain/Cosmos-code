@@ -37,7 +37,7 @@ function Hero({ p }: { p: EntityProfile }) {
           {p.kind === "topic" && p.badge && <> <span aria-hidden>/</span> <span>{p.badge}</span></>}
         </nav>
         <Link to={`/map?focus=${encodeURIComponent(`${p.kind}:${p.id}`)}`}
-          className="float-right mt-2 hidden rounded-full bg-white/70 px-4 py-1.5 text-sm font-medium text-violet-600 hover:bg-white sm:inline-block">
+          className="float-right mt-2 hidden rounded-md bg-white/70 px-4 py-1.5 text-sm font-medium text-violet-600 hover:bg-white sm:inline-block">
           View in Research Map →
         </Link>
         <h1 className="mt-2 text-4xl font-bold text-navy-900 sm:text-5xl">

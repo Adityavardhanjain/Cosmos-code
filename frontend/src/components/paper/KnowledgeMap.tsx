@@ -6,12 +6,12 @@ import type { Paper } from "../../types";
 type Node = { label: string; kind: "topic" | "method" | "technology" | "mission" | "country" | "organization"; href?: string };
 
 const STYLE: Record<Node["kind"], { fill: string; label: string }> = {
-  topic: { fill: "#d9cef5", label: "Topic" },
-  method: { fill: "#c4eadb", label: "Method" },
-  technology: { fill: "#c7d6ea", label: "Technology" },
-  mission: { fill: "#f5cfdb", label: "Mission" },
-  country: { fill: "#ece6fb", label: "Country" },
-  organization: { fill: "#e4ecf6", label: "Organization" },
+  topic: { fill: "#bed0e2", label: "Topic" },
+  method: { fill: "#b2d6c8", label: "Method" },
+  technology: { fill: "#b4d0d6", label: "Technology" },
+  mission: { fill: "#e6cfa6", label: "Mission" },
+  country: { fill: "#dae4ee", label: "Country" },
+  organization: { fill: "#d8e8ec", label: "Organization" },
 };
 
 /** Radial map: the paper at the centre, each extracted entity on an orbit, linked to its page where one exists. */
@@ -32,14 +32,14 @@ export function KnowledgeMap({ paper }: { paper: Paper }) {
   return (
     <figure className="glass p-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label="Entities connected to this paper">
-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#d9cef5" strokeDasharray="3 6" />
+        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#bed0e2" strokeDasharray="3 6" />
         {nodes.map((n, i) => {
           const a = (i / nodes.length) * Math.PI * 2 - Math.PI / 2;
           const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
           const go = () => n.href && nav(n.href);
           return (
             <g key={`${n.kind}-${n.label}`}>
-              <line x1={cx} y1={cy} x2={x} y2={y} stroke="#bfaeea" strokeOpacity={0.5} />
+              <line x1={cx} y1={cy} x2={x} y2={y} stroke="#8fb0d0" strokeOpacity={0.5} />
               <g tabIndex={n.href ? 0 : undefined} role={n.href ? "link" : undefined} aria-label={`${STYLE[n.kind].label}: ${n.label}`}
                 className={n.href ? "cursor-pointer outline-none [&:focus>rect]:stroke-violet-500 [&:hover>rect]:stroke-violet-500" : ""}
                 onClick={go} onKeyDown={(e) => e.key === "Enter" && go()}>
@@ -50,7 +50,7 @@ export function KnowledgeMap({ paper }: { paper: Paper }) {
             </g>
           );
         })}
-        <circle cx={cx} cy={cy} r={30} fill="#7a68b8" />
+        <circle cx={cx} cy={cy} r={30} fill="#3f78b0" />
         <text x={cx} y={cy + 4} textAnchor="middle" className="fill-white text-[10px] font-semibold tracking-widest">PAPER</text>
       </svg>
       <figcaption className="sr-only">Click an entity to explore it.</figcaption>

@@ -62,7 +62,7 @@ export function ResearchOpportunityCard({ o, lens }: { o: Opportunity; lens: Opp
           <span aria-label="combined with" className="mx-1.5 text-violet-500">×</span>
           <Link to={`/topics/${o.topic_b_id}`} className="hover:text-violet-600">{o.topic_b}</Link>
         </h3>
-        <span className="shrink-0 rounded-full bg-lavender-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-violet-600" title="Signal score (0–100)">{o.score}</span>
+        <span className="shrink-0 rounded-md bg-lavender-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-violet-600" title="Signal score (0–100)">{o.score}</span>
       </header>
 
       <dl className="grid grid-cols-3 gap-2 text-center">
@@ -115,8 +115,8 @@ export function ResearchOpportunityCard({ o, lens }: { o: Opportunity; lens: Opp
             </div>
           )}
           <div className="flex flex-wrap gap-2 text-sm">
-            <Link to={`/search?q=${encodeURIComponent(`${o.topic_a} ${o.topic_b}`)}`} className="rounded-full bg-white/80 px-3 py-1 text-violet-600 hover:bg-white">Search both</Link>
-            <Link to={`/map?focus=${encodeURIComponent(`topic:${o.topic_a_id}`)}`} className="rounded-full bg-white/80 px-3 py-1 text-violet-600 hover:bg-white">Open in map</Link>
+            <Link to={`/search?q=${encodeURIComponent(`${o.topic_a} ${o.topic_b}`)}`} className="rounded-md bg-white/80 px-3 py-1 text-violet-600 hover:bg-white">Search both</Link>
+            <Link to={`/map?focus=${encodeURIComponent(`topic:${o.topic_a_id}`)}`} className="rounded-md bg-white/80 px-3 py-1 text-violet-600 hover:bg-white">Open in map</Link>
           </div>
         </div>
       )}

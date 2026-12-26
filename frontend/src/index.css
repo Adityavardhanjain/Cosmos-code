@@ -3,56 +3,60 @@
 @tailwind utilities;
 
 /* The palette, as RGB channels so Tailwind opacity modifiers (bg-white/60) keep working.
-   Day: pastel dawn. Night (html.night): the same hues as a deep-indigo sky. */
+   Taken from the painting: ink blue, moon tan, star yellow, teal. Day is washed blue paper;
+   night (html.night) is the ink sky, with star yellow as the accent. Names are historical. */
 @layer base {
   :root {
-    --c-white: 255 255 255;
-    --c-cream: 251 248 243;
-    --c-lavender-50: 246 243 253;  --c-lavender-100: 236 230 251; --c-lavender-200: 217 206 245;
-    --c-lavender-300: 191 174 234; --c-lavender-400: 160 141 217;
-    --c-dusty-100: 228 236 246; --c-dusty-200: 199 214 234; --c-dusty-300: 159 183 214; --c-dusty-400: 120 149 191;
-    --c-blush-100: 251 232 238; --c-blush-200: 245 207 219; --c-blush-300: 234 169 190;
-    --c-mint-100: 227 245 238; --c-mint-200: 196 234 219; --c-mint-300: 148 213 188;
-    --c-violet-500: 122 104 184; --c-violet-600: 95 79 156;
-    --c-navy-500: 74 83 120; --c-navy-700: 45 51 84; --c-navy-900: 29 33 64;
-    --star: 122 104 184;
-    --glass-shadow: 0 8px 32px -12px rgba(77, 72, 140, 0.18);
+    --c-white: 250 251 251;
+    --c-cream: 231 237 241;
+    --c-lavender-50: 240 244 247;  --c-lavender-100: 218 228 238; --c-lavender-200: 190 206 222;
+    --c-lavender-300: 140 166 194; --c-lavender-400: 88 122 160;
+    --c-dusty-100: 212 229 233; --c-dusty-200: 180 208 214; --c-dusty-300: 110 156 168; --c-dusty-400: 60 112 128;
+    --c-blush-100: 242 232 214; --c-blush-200: 228 208 176; --c-blush-300: 184 140 84;
+    --c-mint-100: 214 233 225; --c-mint-200: 178 214 200; --c-mint-300: 84 156 132;
+    --c-violet-500: 30 78 130; --c-violet-600: 20 58 102;
+    --c-navy-500: 74 88 106; --c-navy-700: 44 58 78; --c-navy-900: 16 28 48;
+    
+    --glass-shadow: 0 1px 2px rgba(16, 28, 48, 0.06);
     color-scheme: light;
   }
   html.night {
-    --c-white: 33 34 72;          /* surfaces: soft indigo glass */
-    --c-cream: 14 15 38;          /* page: midnight */
-    --c-lavender-50: 27 27 60;  --c-lavender-100: 44 40 88;  --c-lavender-200: 62 55 115;
-    --c-lavender-300: 120 105 190; --c-lavender-400: 150 134 220;
-    --c-dusty-100: 30 40 74; --c-dusty-200: 45 61 102; --c-dusty-300: 95 124 171; --c-dusty-400: 138 166 214;
-    --c-blush-100: 60 36 70; --c-blush-200: 92 54 90; --c-blush-300: 222 146 178;
-    --c-mint-100: 22 58 58; --c-mint-200: 34 84 78; --c-mint-300: 108 194 163;
-    --c-violet-500: 182 166 245; --c-violet-600: 206 194 255;
-    --c-navy-500: 170 172 212; --c-navy-700: 214 210 240; --c-navy-900: 241 237 255;
-    --star: 255 250 235;
-    --glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.55);
+    --c-white: 21 35 60;          /* surfaces */
+    --c-cream: 11 20 38;          /* page: ink */
+    --c-lavender-50: 17 29 51;  --c-lavender-100: 31 51 82;  --c-lavender-200: 48 74 112;
+    --c-lavender-300: 96 130 170; --c-lavender-400: 140 170 204;
+    --c-dusty-100: 20 52 66; --c-dusty-200: 30 76 92; --c-dusty-300: 84 140 156; --c-dusty-400: 132 180 190;
+    --c-blush-100: 62 52 44; --c-blush-200: 96 79 60; --c-blush-300: 206 172 128;
+    --c-mint-100: 22 56 56; --c-mint-200: 38 84 80; --c-mint-300: 120 186 164;
+    --c-violet-500: 226 200 96; --c-violet-600: 240 220 140;
+    --c-navy-500: 166 180 199; --c-navy-700: 208 216 226; --c-navy-900: 243 238 222;
+    
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
 
   html { @apply bg-cream text-navy-900 antialiased; transition: background-color .8s ease, color .8s ease; }
   body { @apply font-sans min-h-screen; }
-  h1, h2, h3 { @apply font-display tracking-tight; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  .font-display { font-feature-settings: "lnum"; }
   :focus-visible { @apply outline-none ring-2 ring-violet-500 ring-offset-2 ring-offset-cream rounded-md; }
 }
 
 @layer components {
-  .glass { @apply bg-white/60 backdrop-blur-md border border-white/70 rounded-2xl; box-shadow: var(--glass-shadow); }
-  html.night .glass { @apply bg-white/55 border-lavender-200/60; }
+  .glass { @apply bg-white border border-lavender-200/70 rounded-2xl; box-shadow: var(--glass-shadow); }
+  html.night .glass { @apply bg-white border-lavender-100; }
+  /* buttons on a card share its colour, so give them an edge */
+  .glass :is(button, a)[class*="bg-white"] { box-shadow: inset 0 0 0 1px rgb(var(--c-lavender-200)); }
   .container-cosmos { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-violet-500; }
+  .eyebrow { @apply font-display text-base italic text-dusty-400; }
 }
 
 /* Charts and graphs draw with fixed pastel hex colours; at night, remap the light "paper" tones
    (grid lines, rings, halos) so they glow softly instead of shining white on the dark sky. */
-html.night svg [stroke="#ece6fb"], html.night svg [stroke="#d9cef5"] { stroke: rgb(var(--c-lavender-200)); }
-html.night svg [fill="#ece6fb"] { fill: rgb(var(--c-lavender-100)); }
+html.night svg [stroke="#dae4ee"], html.night svg [stroke="#bed0e2"] { stroke: rgb(var(--c-lavender-200)); }
+html.night svg [fill="#dae4ee"] { fill: rgb(var(--c-lavender-100)); }
 html.night svg [stroke="white"] { stroke: rgb(var(--c-cream)); }
-html.night svg text[class*="stroke:#fbf8f3"] { stroke: rgb(var(--c-cream)) !important; }
+html.night svg text[class*="stroke:#e7edf1"] { stroke: rgb(var(--c-cream)) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
