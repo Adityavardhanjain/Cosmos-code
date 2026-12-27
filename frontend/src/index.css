@@ -58,6 +58,36 @@ html.night svg [fill="#dae4ee"] { fill: rgb(var(--c-lavender-100)); }
 html.night svg [stroke="white"] { stroke: rgb(var(--c-cream)); }
 html.night svg text[class*="stroke:#e7edf1"] { stroke: rgb(var(--c-cream)) !important; }
 
+@keyframes cosmos-ring-expand {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+
+@keyframes cosmos-star-burst {
+  0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(var(--sc)) rotate(var(--rot)); opacity: 0; }
+}
+
+@keyframes cosmos-comet {
+  0% { transform: translate(0, 0) rotate(var(--ang)); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translate(var(--cx), var(--cy)) rotate(var(--ang)); opacity: 0; }
+}
+
+@keyframes cosmos-board-shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.cosmos-ring-expand { animation: cosmos-ring-expand 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.cosmos-star-burst { animation: cosmos-star-burst var(--dur, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) var(--del, 0s) forwards; }
+.cosmos-comet { animation: cosmos-comet var(--dur, 1.4s) ease-out var(--del, 0s) forwards; }
+.cosmos-board-shimmer { animation: cosmos-board-shimmer 1.3s ease-out 0.15s forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
