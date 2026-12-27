@@ -1,0 +1,85 @@
+# One-click historical backfill: collects top-cited space papers from every decade (1930s-2014)
+# and merges them into the existing corpus so COSMOS covers 1930-today while staying well under
+# GitHub's 100 MB file limit and Vercel's 250 MB serverless bundle limit.
+name: Backfill historical papers (1930-2014)
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Historical year range to backfill"
+        default: "1930-2014"
+        required: true
+      per_decade:
+        description: "Max works fetched per subfield per decade (e.g. 600 adds ~5k landmark papers)"
+        default: "600"
+        required: true
+      max_papers:
+        description: "Safety cap on total corpus size to stay within GitHub/Vercel limits"
+        default: "20000"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PYTHONIOENCODING: utf-8
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Collect landmark historical papers (1930s-2014)
+        run: |
+          python -m app.collect \
+            --mode cursor \
+            --years "${{ inputs.years }}" \
+            --per-decade "${{ inputs.per_decade }}" \
+            --sort cited_by_count:desc \
+            --keep-existing \
+            --max-papers "${{ inputs.max_papers }}" \
+            --out ../data/raw/openalex_export.jsonl
+
+      - name: Import and rebuild search index
+        run: python -m app.ingest ../data/raw/openalex_export.jsonl --taxonomy ../data/raw/openalex_taxonomy.json
+
+      - name: Verify file sizes stay under GitHub 100 MB limit
+        working-directory: .
+        run: |
+          for f in data/processed/papers.json data/processed/search_index.joblib data/raw/openalex_export.jsonl; do
+            sz=$(stat -c%s "$f")
+            echo "$f: $((sz / 1048576)) MB"
+            if [ "$sz" -gt 90000000 ]; then
+              echo "ERROR: $f exceeds 90 MB safety threshold"; exit 1
+            fi
+          done
+
+      - name: Commit and push historical corpus
+        working-directory: .
+        run: |
+          git config user.name "cosmos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed data/raw/openalex_export.jsonl data/raw/openalex_taxonomy.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          papers=$(python -c "import json;print(json.load(open('data/processed/manifest.json'))['papers'])")
+          git commit -m "Backfill historical papers (${{ inputs.years }}): $papers total papers"
+          git push
