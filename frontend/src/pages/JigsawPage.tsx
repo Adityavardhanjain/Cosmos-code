@@ -1,7 +1,9 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { CosmicCelebration } from "../components/cosmic/CosmicCelebration";
 import { GlassCard } from "../components/ui/primitives";
 import { BOARD, coverRect, CUTS, cutPieces, isTopic, JIGSAW_TOPICS, jigsawUrl, PICTURES, shuffled, type Cut, type JigsawPicture } from "../lib/jigsaw";
+import { JIGSAW_LEARN } from "../lib/jigsawFacts";
 import { nasaPage } from "../lib/spacecraftPhotos";
 
 /** Mystery jigsaw: pick a size and a topic, build a picture you haven't been shown, then say what it is. */
@@ -226,15 +228,22 @@ function Board({ picture, rect, cut, onSolved }: { picture: JigsawPicture; rect:
           </span>
         )}
       </div>
-      <svg ref={svg} viewBox={`0 0 ${view.w} ${view.h}`} role="group" aria-label={solved ? "Finished jigsaw" : "Jigsaw table"}
-        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-        className={`mt-4 block max-h-[calc(100dvh-7rem)] w-full scroll-mt-24 select-none rounded-md bg-lavender-100 ${solved ? "mx-auto max-w-3xl" : ""} ${heldId !== null ? "cursor-grabbing" : ""}`}>
-        <defs>{paths.map((d, i) => <clipPath key={i} id={`jig-${i}`}><path d={d} /></clipPath>)}</defs>
-        <g transform={`translate(${PAD} ${PAD})`}>
-          <rect width={BOARD.w} height={BOARD.h} className="fill-cream stroke-lavender-300" strokeWidth={3} />
-          {ordered.map((p) => <PieceView key={p.id} p={p} path={paths[p.id]} url={url} rect={rect} held={heldId === p.id} total={pieces.length} onKey={onKey} />)}
-        </g>
-      </svg>
+      <div className={`relative mt-4 overflow-hidden rounded-md ${solved ? "mx-auto max-w-3xl" : ""}`}>
+        <svg ref={svg} viewBox={`0 0 ${view.w} ${view.h}`} role="group" aria-label={solved ? "Finished jigsaw" : "Jigsaw table"}
+          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+          className={`block max-h-[calc(100dvh-7rem)] w-full scroll-mt-24 select-none rounded-md bg-lavender-100 ${heldId !== null ? "cursor-grabbing" : ""}`}>
+          <defs>{paths.map((d, i) => <clipPath key={i} id={`jig-${i}`}><path d={d} /></clipPath>)}</defs>
+          <g transform={`translate(${PAD} ${PAD})`}>
+            <rect width={BOARD.w} height={BOARD.h} className="fill-cream stroke-lavender-300" strokeWidth={3} />
+            {ordered.map((p) => <PieceView key={p.id} p={p} path={paths[p.id]} url={url} rect={rect} held={heldId === p.id} total={pieces.length} onKey={onKey} />)}
+          </g>
+        </svg>
+        {solved && (
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-md ring-2 ring-[#e2c860]/70">
+            <div className="cosmos-board-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#f4df8c]/45 to-transparent" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -266,11 +275,13 @@ function Guess({ picture, seconds, helped, best, onAgain }: { picture: JigsawPic
   const whats = useMemo(() => shuffled([picture.what, ...shuffled(PICTURES.filter((p) => p.topic === picture.topic && p !== picture).map((p) => p.what)).slice(0, 3)]), [picture]);
   const froms = useMemo(() => shuffled([picture.from, ...picture.notFrom]), [picture]);
   const right = Number(what === picture.what) + Number(from === picture.from);
+  const learn = JIGSAW_LEARN[picture.nasaId];
   const card = useRef<HTMLDivElement>(null);
   useEffect(() => { card.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, []);
 
   return (
     <div ref={card}>
+      <CosmicCelebration active={from !== null && right === 2} intensity="mini" />
       <GlassCard className="mx-auto mt-6 max-w-3xl p-6 sm:p-8">
         <p className="eyebrow">Picture complete</p>
         <h2 className="mt-1 text-2xl font-bold text-navy-900">Now, what did you just build?</h2>
@@ -282,16 +293,57 @@ function Guess({ picture, seconds, helped, best, onAgain }: { picture: JigsawPic
           {what !== null && <Question title="Where did it come from?" options={froms} answer={picture.from} picked={from} onPick={setFrom} />}
         </div>
         {from !== null && (
-          <div role="status" className="mt-7 rounded-md bg-lavender-100 p-5">
-            <p className="font-semibold text-navy-900">{["Not this time.", "One out of two.", "Both right. Well spotted!"][right]} The answer: {picture.what}.</p>
-            <p className="mt-1 text-navy-700">{picture.fact}</p>
-            <p className="mt-2 text-xs text-navy-500">
-              <a href={nasaPage({ mission: "", caption: "", size: "medium", nasaId: picture.nasaId, credit: picture.credit })} target="_blank" rel="noreferrer" className="underline hover:text-violet-600">Credit: {picture.credit}</a>
+          <div role="status" className="mt-7 rounded-xl border border-lavender-200/80 bg-lavender-100/90 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-violet-600">
+                {["Mystery revealed", "One out of two — mystery revealed", "Both right! Well spotted ✨"][right]}
+              </p>
+              {learn && (
+                <span className="rounded-full bg-white/80 px-3 py-0.5 text-xs font-medium text-navy-700">
+                  {learn.era}
+                </span>
+              )}
+            </div>
+
+            <h3 className="mt-2 text-2xl font-bold text-navy-900">{picture.what}</h3>
+            <p className="mt-0.5 text-sm text-navy-500">{picture.from}</p>
+
+            {learn && (
+              <ul aria-label="Key facts" className="mt-3 flex flex-wrap gap-2">
+                {learn.highlights.map((h) => (
+                  <li key={h} className="rounded-full bg-white/75 px-3 py-1 text-xs font-medium text-navy-700">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <p className="mt-4 leading-relaxed text-navy-900">{picture.fact}</p>
+            {learn && <p className="mt-2.5 text-sm leading-relaxed text-navy-700">{learn.details}</p>}
+
+            {learn && (
+              <div className="mt-4 rounded-lg border border-blush-200/80 bg-white/70 p-3.5 text-sm text-navy-700">
+                <span className="font-semibold text-navy-900">✦ Did you know? </span>
+                {learn.didYouKnow}
+              </div>
+            )}
+
+            <p className="mt-3 text-xs text-navy-500">
+              <a
+                href={nasaPage({ mission: "", caption: "", size: "medium", nasaId: picture.nasaId, credit: picture.credit })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-violet-600"
+              >
+                Explore original NASA archive record ({picture.credit}) ↗
+              </a>
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button type="button" onClick={onAgain} className={primary}>Another puzzle</button>
               <Link to="/quiz/jigsaw" className={secondary}>Change size or topic</Link>
-              <Link to={`/search?q=${encodeURIComponent(picture.what.replace(/\s*\(.*\)/, ""))}`} className="text-sm font-medium text-violet-600 hover:underline">Find related research</Link>
+              <Link to={`/search?q=${encodeURIComponent(picture.what.replace(/\s*\(.*\)/, ""))}`} className="text-sm font-medium text-violet-600 hover:underline">
+                Find related research in COSMOS →
+              </Link>
             </div>
           </div>
         )}
@@ -355,6 +407,7 @@ function Game({ cut, topic, onAgain }: { cut: Cut; topic: string | null; onAgain
   if (!ready) return <p className="animate-pulse py-16 text-center text-navy-500">Cutting your picture into {cut.pieces} pieces…</p>;
   return (
     <>
+      <CosmicCelebration active={done !== null} intensity="full" />
       <Board picture={ready.picture} rect={ready.rect} cut={cut} onSolved={onSolved} />
       {done && <Guess picture={ready.picture} {...done} onAgain={onAgain} />}
     </>
