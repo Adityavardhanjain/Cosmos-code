@@ -134,20 +134,24 @@ class OpenAlexClient:
             tag += f"-since{from_publication_date}"
         if sort:
             tag += f"-sort{sort.replace(':', '_')}"
+        use_page = (not self.api_key) and (max_works is not None) and (max_works <= 10_000)
         cursor: str | None = "*"
         yielded = 0
         page = 1
-        while cursor:
+        while True:
             cache = self.cache_dir / f"{tag}-p{page}.json"
             if cache.exists():
                 data = json.loads(cache.read_text(encoding="utf-8"))
             else:
-                params = {
+                params: dict = {
                     "filter": filt,
                     "per_page": PER_PAGE,
-                    "cursor": cursor,
                     "select": FIELDS,
                 }
+                if use_page:
+                    params["page"] = page
+                else:
+                    params["cursor"] = cursor
                 if sort:
                     params["sort"] = sort
                 data = self._get(params)
@@ -160,8 +164,12 @@ class OpenAlexClient:
                 yielded += 1
                 if max_works is not None and yielded >= max_works:
                     return
-            next_cursor = (data.get("meta") or {}).get("next_cursor")
-            if not next_cursor or next_cursor == cursor:
-                break
-            cursor = next_cursor
+            if use_page:
+                if len(results) < PER_PAGE:
+                    break
+            else:
+                next_cursor = (data.get("meta") or {}).get("next_cursor")
+                if not next_cursor or next_cursor == cursor:
+                    break
+                cursor = next_cursor
             page += 1
