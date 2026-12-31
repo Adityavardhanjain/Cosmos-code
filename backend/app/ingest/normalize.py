@@ -165,14 +165,17 @@ def build(rows: list[dict], taxonomy: dict, overrides: dict[str, str], synthetic
         if not title:
             rep.skipped["no title"] += 1
             continue
-        if not abstract:
-            rep.skipped["no abstract"] += 1
-            continue
         date = as_text(g("publication_date"))
         year = as_int(g("publication_year")) or (int(date[:4]) if date and re.match(r"^\d{4}", date) else None)
-        if not year or not 1950 <= year <= 2100:
+        if not year or not 1900 <= year <= 2100:
             rep.skipped["no valid year"] += 1
             continue
+        if not abstract:
+            if year < 1980:
+                abstract = ""
+            else:
+                rep.skipped["no abstract"] += 1
+                continue
         doi = norm_doi(g("doi"))
         tkey = re.sub(r"\W+", " ", title.lower()).strip()
         if (doi and doi in seen_doi) or tkey in seen_title:

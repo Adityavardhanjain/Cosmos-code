@@ -40,12 +40,27 @@ def extended_taxonomy() -> dict:
     return tax
 
 
+def _decade_ranges(y0: int, y1: int) -> list[tuple[int, int]]:
+    """Split [y0, y1] into decade buckets, e.g. 1930-2014 -> [(1930,1939), ..., (2010,2014)]."""
+    out: list[tuple[int, int]] = []
+    cur = y0
+    while cur <= y1:
+        end = min(y1, (cur // 10) * 10 + 9)
+        out.append((cur, end))
+        cur = end + 1
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m app.collect", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=("sample", "cursor"), default="sample",
                     help="'sample' draws random works (max 10k/subfield); 'cursor' pages through all matching works (1930s-2026)")
     ap.add_argument("--per-subfield", type=int, default=10_000, help="random works per subfield in sample mode (or max works in cursor mode)")
+    ap.add_argument("--per-decade", type=int, default=None,
+                    help="decade-stratified cursor backfill: fetch up to N works per subfield per decade across --years")
+    ap.add_argument("--sort", default=None,
+                    help="optional OpenAlex sort in cursor mode (e.g. 'cited_by_count:desc' for landmark historical papers)")
     ap.add_argument("--seed", type=int, default=7, help="sampling seed (same seed = same sample)")
     ap.add_argument("--years", default="2015-2026", help="publication years, e.g. 1930-2026")
     ap.add_argument("--since", default=None, help="incremental sync: only works with publication_date >= YYYY-MM-DD (uses cursor mode)")
@@ -53,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="allow title-only historical papers before this year when abstract is missing (default: 1980)")
     ap.add_argument("--include-astronomy", action="store_true",
                     help="also collect OpenAlex subfield 3103 (Astronomy and Astrophysics)")
+    ap.add_argument("--max-papers", type=int, default=None,
+                    help="optional cap on total kept papers when merging with --keep-existing (keeps newest/most cited)")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "raw" / "openalex_export.jsonl")
     ap.add_argument("--cache", type=Path, default=ROOT / "data" / "raw" / "openalex")
     ap.add_argument("--dry-run", action="store_true", help="fetch one page per subfield and print stats only")
@@ -64,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.fresh:
         a.cache = a.cache / date.today().isoformat()
 
-    mode = "cursor" if a.since else a.mode
+    mode = "cursor" if (a.since or a.per_decade) else a.mode
     y0, y1 = (int(x) for x in a.years.split("-"))
     size = 100 if a.dry_run else a.per_subfield
     subfields = dict(SUBFIELDS)
@@ -74,47 +91,56 @@ def main(argv: list[str] | None = None) -> int:
     seen, rows = set(), []
     stats: Counter = Counter()
     topic_counts: Counter = Counter()
+    decade_counts: Counter = Counter()
+
+    windows = _decade_ranges(y0, y1) if a.per_decade else [(y0, y1)]
 
     with OpenAlexClient(a.cache) as client:
-        for subfield, name in subfields.items():
-            if mode == "cursor":
-                max_works = 100 if a.dry_run else (None if a.per_subfield == 10_000 and not a.since else a.per_subfield)
-                require_abs = y0 >= a.allow_no_abstract_before
-                print(f"Cursor-fetching '{name}' ({y0}-{y1}, since={a.since or 'all'}, require_abstract={require_abs})...", file=sys.stderr)
-                stream = client.iter_cursor(subfield, (y0, y1), from_publication_date=a.since,
-                                            require_abstract=require_abs, max_works=max_works)
-            else:
-                print(f"Sampling {size:,} works from '{name}' ({y0}-{y1})...", file=sys.stderr)
-                stream = client.sample(subfield, size, a.seed, (y0, y1))
+        for w0, w1 in windows:
+            for subfield, name in subfields.items():
+                if mode == "cursor":
+                    if a.per_decade:
+                        max_works = 100 if a.dry_run else a.per_decade
+                    else:
+                        max_works = 100 if a.dry_run else (None if a.per_subfield == 10_000 and not a.since else a.per_subfield)
+                    require_abs = w0 >= a.allow_no_abstract_before
+                    print(f"Cursor-fetching '{name}' ({w0}-{w1}, since={a.since or 'all'}, sort={a.sort or 'default'}, require_abstract={require_abs})...", file=sys.stderr)
+                    stream = client.iter_cursor(subfield, (w0, w1), from_publication_date=a.since,
+                                                require_abstract=require_abs, max_works=max_works, sort=a.sort)
+                else:
+                    print(f"Sampling {size:,} works from '{name}' ({w0}-{w1})...", file=sys.stderr)
+                    stream = client.sample(subfield, size, a.seed, (w0, w1))
 
-            for work in stream:
-                stats["fetched"] += 1
-                wid = work.get("id")
-                if wid in seen:
-                    stats["duplicate"] += 1
-                    continue
-                seen.add(wid)
-                title = work.get("display_name") or ""
-                abstract = rebuild_abstract(work.get("abstract_inverted_index"))
-                pub_year = work.get("publication_year") or 0
-                allow_short_abs = pub_year < a.allow_no_abstract_before
-                if not title or (len(abstract) < 100 and not allow_short_abs):
-                    stats["no usable abstract"] += 1
-                    continue
-                if reason := reject_reason(title, abstract):
-                    stats[reason] += 1
-                    continue
-                kw_text = " ".join(k["display_name"] for k in (work.get("keywords") or []) if k.get("display_name"))
-                tags = tag(title, abstract or kw_text, trusted=subfield in TRUSTED_SUBFIELDS)
-                if not tags.is_space:
-                    stats["not space research"] += 1
-                    continue
-                if not tags.topics:
-                    stats["no COSMOS topic"] += 1
-                    continue
-                rows.append(work_to_row(work, tags))
-                topic_counts.update(tags.topics)
-                stats["kept"] += 1
+                for work in stream:
+                    stats["fetched"] += 1
+                    wid = work.get("id")
+                    if wid in seen:
+                        stats["duplicate"] += 1
+                        continue
+                    seen.add(wid)
+                    title = work.get("display_name") or ""
+                    abstract = rebuild_abstract(work.get("abstract_inverted_index"))
+                    pub_year = work.get("publication_year") or 0
+                    allow_short_abs = pub_year < a.allow_no_abstract_before
+                    if not title or (len(abstract) < 100 and not allow_short_abs):
+                        stats["no usable abstract"] += 1
+                        continue
+                    if reason := reject_reason(title, abstract):
+                        stats[reason] += 1
+                        continue
+                    kw_text = " ".join(k["display_name"] for k in (work.get("keywords") or []) if k.get("display_name"))
+                    tags = tag(title, abstract or kw_text, trusted=subfield in TRUSTED_SUBFIELDS)
+                    if not tags.is_space:
+                        stats["not space research"] += 1
+                        continue
+                    if not tags.topics:
+                        stats["no COSMOS topic"] += 1
+                        continue
+                    rows.append(work_to_row(work, tags))
+                    topic_counts.update(tags.topics)
+                    if pub_year:
+                        decade_counts[f"{(pub_year // 10) * 10}s"] += 1
+                    stats["kept"] += 1
 
         report = {
             "mode": mode,
@@ -123,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
             **dict(stats),
             "with_country": sum(1 for r in rows if r["country"]),
             "with_mission": sum(1 for r in rows if r["missions"]),
+            "decades": dict(sorted(decade_counts.items())),
             "topics": dict(topic_counts.most_common()),
         }
     print(json.dumps(report, indent=2, ensure_ascii=False))
@@ -136,6 +163,9 @@ def main(argv: list[str] | None = None) -> int:
         added = [r for r in rows if r["paper_id"] not in old_ids]
         print(f"Keeping all {len(old):,} existing papers; adding {len(added):,} new ones.", file=sys.stderr)
         rows = old + added
+    if a.max_papers and len(rows) > a.max_papers:
+        rows.sort(key=lambda r: (r.get("citation_count") or 0, r.get("publication_date") or ""), reverse=True)
+        rows = rows[:a.max_papers]
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", encoding="utf-8") as f:
         for r in rows:

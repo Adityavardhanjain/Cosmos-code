@@ -274,6 +274,11 @@
       "flag": "🇩🇪"
     },
     {
+      "id": "gh",
+      "name": "Ghana",
+      "flag": "🇬🇭"
+    },
+    {
       "id": "gr",
       "name": "Greece",
       "flag": "🇬🇷"
@@ -432,6 +437,11 @@
       "id": "pe",
       "name": "Peru",
       "flag": "🇵🇪"
+    },
+    {
+      "id": "ph",
+      "name": "Philippines",
+      "flag": "🇵🇭"
     },
     {
       "id": "pl",

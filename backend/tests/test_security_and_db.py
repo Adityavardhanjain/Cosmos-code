@@ -115,3 +115,25 @@ def test_sqlite_build_and_store(tmp_path):
     assert store.facets() is not None
     assert store.trends(3) is not None
     assert len(store.recent(5)) == 5
+
+
+def test_decade_ranges_and_1930s_ingest():
+    import json
+    from app.collect.__main__ import _decade_ranges
+    from app.config import ROOT
+    from app.ingest.normalize import build
+
+    assert _decade_ranges(1930, 2014) == [
+        (1930, 1939), (1940, 1949), (1950, 1959), (1960, 1969),
+        (1970, 1979), (1980, 1989), (1990, 1999), (2000, 2009), (2010, 2014),
+    ]
+
+    tax = json.loads((ROOT / "data" / "mock" / "taxonomy.json").read_text(encoding="utf-8"))
+    rows = [
+        {"paper_id": "W1932", "title": "Cosmic radio waves from Milky Way", "abstract": "", "publication_year": 1932, "topics": ["Exoplanets"]},
+        {"paper_id": "W2024", "title": "Missing modern abstract", "abstract": "", "publication_year": 2024, "topics": ["Exoplanets"]},
+    ]
+    papers, _, rep = build(rows, tax, {})
+    assert [p.paper_id for p in papers] == ["W1932"]
+    assert papers[0].publication_year == 1932 and papers[0].abstract == ""
+    assert rep.skipped == {"no abstract": 1}
